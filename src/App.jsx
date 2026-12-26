@@ -72,6 +72,7 @@ const HARDCODED_DATA = {
 
   /* --------------------------------------------------------------- SCHEDULE */
   schedule: [
+    { id: "g7", status: "upcoming", date: "2026-12-26", time: "19:30", tz: "WIB", home: "sempakijo", away: "noel", stream: { status: "none" } },
     { id: "g1", status: "final", date: "2026-12-19", time: "19:12", tz: "WIB", home: "fajar", away: "erpangaming", homeScore: 132, awayScore: 57, homeQ: [37, 31, 29, 35], awayQ: [8, 21, 15, 13], mvp: "Aldrian26", mvpLine: "54 PTS · 8 AST · 3 STL · 16/20 3PT", stream: { status: "none" } },
     { id: "g2", status: "final", date: "2026-12-19", time: "19:12", tz: "WIB", home: "valorax", away: "sempakijo", homeScore: 106, awayScore: 148, homeQ: [26, 25, 30, 31], awayQ: [32, 42, 32, 42], mvp: "redx95", mvpLine: "68 PTS · 7 AST · 4 STL · 22/24 3PT", stream: { status: "none" } },
     { id: "g3", status: "final", date: "2026-12-19", time: "19:12", tz: "WIB", home: "aokijimera", away: "markush", homeScore: 125, awayScore: 96, stream: { status: "none" } },
@@ -89,7 +90,7 @@ const HARDCODED_DATA = {
     // Forfeit: homeScore 20, awayScore 0 (pemenang = skor lebih tinggi), forfeit: true, note: "alasan". UI menampilkan FFW / FFL.
     // court, server, homeQ, awayQ, mvp, mvpLine semuanya opsional.
     // status "live": tambahkan quarter: "Q3", clock: "04:12", homeScore, awayScore.
-    // stream: { status: "none" } | { status: "live", url } | { status: "scheduled", url, channel: "PBL TV" } | { status: "vod", url }
+    // stream: { status: "none" } | { status: "live", url } | { status: "scheduled", url, channel: "PBIL TV" } | { status: "vod", url }
   ],
 
   /* ----------------------------------------------------------- STAT LEADERS */
@@ -239,10 +240,10 @@ const HARDCODED_DATA = {
  * Static copy and settings: league name, wilayah, links, stat categories.
  * ========================================================================== */
 const LEAGUE_CONFIG = {
-  leagueName: "Practical Basketball League",
-  leagueShortName: "PBL",
+  leagueName: "Practical Basketball Indonesia League",
+  leagueShortName: "PBIL",
   leagueBlurb:
-    "The competitive league for Practical Basketball on Roblox, played in Indonesia. Fourteen franchises play in two conferences, Wilayah Barat and Wilayah Timur. The top four from each reach a knockout bracket, and featured games stream live on PBL TV.",
+    "The competitive league for Practical Basketball on Roblox, played in Indonesia. Fourteen franchises play in two conferences, Wilayah Barat and Wilayah Timur. The top four from each reach a knockout bracket, and featured games stream live on PBIL TV.",
   seasonLabel: "Season 1",
   seasonPhase: "Regular Season",
   timeZone: "Asia/Jakarta", // "today" for schedule labels is computed in this zone
@@ -532,12 +533,18 @@ function GlobalStyle() {
 /* ============================================================================
  * Atoms
  * ========================================================================== */
+/** League logo. Put your file at public/logo.png (served as /logo.png). */
 function Logo({ size = 36 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" role="img" aria-label="PBL" className="shrink-0">
-      <rect width="40" height="40" fill="var(--accent)" />
-      <text x="20" y="26" textAnchor="middle" fontFamily="Archivo, Arial, sans-serif" fontWeight="800" fontSize="17" textLength="30" lengthAdjust="spacingAndGlyphs" fill="var(--accent-fg)">PBL</text>
-    </svg>
+    <img
+      src="/logo.png"
+      alt="PBIL Logo"
+      width={size}
+      height={size}
+      className="shrink-0 rounded-md object-contain"
+      style={{ width: size, height: size }}
+      onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+    />
   );
 }
 
