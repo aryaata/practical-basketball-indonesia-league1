@@ -229,6 +229,7 @@ const HARDCODED_DATA = {
     { id: "st5", robloxUsername: "privet", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
     { id: "st6", robloxUsername: "darel", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
     { id: "st7", robloxUsername: "ell", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
+    { id: "st8", robloxUsername: "Arcnova", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
   ],
 };
 
