@@ -15,13 +15,13 @@ import {
  *            Update `wins`, `losses`, dan `streak` ("W2" = menang 2 beruntun, "L1" = kalah 1).
  *            `pointsFor` / `pointsAgainst` = total poin; dipakai untuk selisih poin (Diff).
  *            `id` = kode pendek huruf kecil, tanpa spasi. Dipakai oleh schedule, bracket & statLeaders.
- *            Opsional: gm, owner, ownerDiscord, motto, secondaryColor, roster.
+ *            Opsional: gm, owner, ownerDiscord, motto, secondaryColor, roster (number pemain opsional).
  * BRACKET    Isi `teamA` / `teamB` di empat quarterfinal (pakai `id` tim). Isi `scoreA` / `scoreB`
  *            setelah main. Semifinal dan final terisi sendiri dari pemenang. Pemenang = skor lebih tinggi.
  *            Seed: W1 vs E4, E1 vs W4, W2 vs E3, E2 vs W3.
  * SCHEDULE   Satu objek per game. status: "upcoming" | "live" | "final". Lihat contoh di bawah.
  * STAT LEADERS  Per kategori (PPG, APG, RPG, SPG, BPG, "3P%"), daftar pemain. Urutan otomatis dari `value`.
- * STAFF      Daftar staff. department: Commissioners | Referees | Media & GFX | Streamers.
+ * STAFF      Daftar staff. department: Staff | Helpers | Referees | Media & GFX | Streamers.
  *
  * Tips: jaga koma dan tanda kutip tetap rapi. Kalau situs kosong/error setelah edit, cek koma yang hilang.
  * ========================================================================== */
@@ -29,21 +29,27 @@ const HARDCODED_DATA = {
   /* ------------------------------------------------------------------ TEAMS */
   teams: [
     // ---- Wilayah Barat ("W")
-    { id: "fajar",       name: "Team Fajar",             abbreviation: "FJR", group: "W", primaryColor: "#c8202b", wins: 1, losses: 0, streak: "W1", pointsFor: 0, pointsAgainst: 0 },
-    { id: "sempakijo",   name: "Team Sempak Ijo",        abbreviation: "SIJ", group: "W", primaryColor: "#15803d", wins: 1, losses: 0, streak: "W1", pointsFor: 0, pointsAgainst: 0 },
-    { id: "noel",        name: "Team Noel",              abbreviation: "NOL", group: "W", primaryColor: "#1d4ed8", wins: 1, losses: 0, streak: "W1", pointsFor: 0, pointsAgainst: 0 },
+    { id: "fajar",       name: "Team Fajar",             abbreviation: "FJR", group: "W", primaryColor: "#c8202b", wins: 2, losses: 0, streak: "W2", pointsFor: 221, pointsAgainst: 123,
+      roster: [{ username: "SenaLonzo", position: "PG", gp: 1, ppg: 21.0, rpg: 4.0, apg: 13.0, spg: 4.0, bpg: 0.0 }, { username: "sabersus", position: "PG", gp: 1, ppg: 6.0, rpg: 2.0, apg: 2.0, spg: 1.0, bpg: 0.0 }, { username: "Aldrian26", position: "SG", gp: 1, ppg: 54.0, rpg: 1.0, apg: 8.0, spg: 3.0, bpg: 0.0 }, { username: "tzuizm", position: "SF", gp: 1, ppg: 21.0, rpg: 8.0, apg: 9.0, spg: 2.0, bpg: 4.0 }, { username: "fajarskynet20", position: "PF", gp: 1, ppg: 10.0, rpg: 5.0, apg: 8.0, spg: 0.0, bpg: 5.0 }] },
+    { id: "sempakijo",   name: "Team Sempak Ijo",        abbreviation: "SIJ", group: "W", primaryColor: "#15803d", wins: 1, losses: 0, streak: "W1", pointsFor: 148, pointsAgainst: 106,
+      roster: [{ username: "Enzopesona", position: "PG", gp: 1, ppg: 36.0, rpg: 3.0, apg: 17.0, spg: 9.0, bpg: 0.0 }, { username: "r1z4an_2", position: "SG", gp: 1, ppg: 27.0, rpg: 2.0, apg: 11.0, spg: 0.0, bpg: 0.0 }, { username: "redx95", position: "SG", gp: 1, ppg: 68.0, rpg: 1.0, apg: 7.0, spg: 4.0, bpg: 0.0 }, { username: "UCANTGUARDMEEEEOP", position: "SF", gp: 1, ppg: 5.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 }, { username: "AbdienSa", position: "C", gp: 1, ppg: 12.0, rpg: 5.0, apg: 3.0, spg: 0.0, bpg: 0.0 }] },
+    { id: "noel",        name: "Team Noel",              abbreviation: "NOL", group: "W", primaryColor: "#1d4ed8", wins: 1, losses: 0, streak: "W1", pointsFor: 107, pointsAgainst: 86,
+      roster: [{ username: "RoxxyDear", position: "PG", gp: 1, ppg: 54.0, rpg: 0.0, apg: 4.0, spg: 6.0, bpg: 0.0 }, { username: "Ryodivaio2011", position: "PG", gp: 1, ppg: 23.0, rpg: 0.0, apg: 9.0, spg: 1.0, bpg: 0.0 }] },
     { id: "tzy27",       name: "Team tzy_27",            abbreviation: "TZY", group: "W", primaryColor: "#7c3aed", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0 },
-    { id: "lazhardi",    name: "Team Lazhardi",          abbreviation: "LZH", group: "W", primaryColor: "#0e7490", wins: 0, losses: 1, streak: "L1", pointsFor: 0, pointsAgainst: 0 },
-    { id: "valorax",     name: "Team Valorax",           abbreviation: "VLX", group: "W", primaryColor: "#b45309", wins: 0, losses: 1, streak: "L1", pointsFor: 0, pointsAgainst: 0 },
-    { id: "erpangaming", name: "Team Erpangamingpro",    abbreviation: "EPG", group: "W", primaryColor: "#be185d", wins: 0, losses: 1, streak: "L1", pointsFor: 0, pointsAgainst: 0 },
+    { id: "lazhardi",    name: "Team Lazhardi",          abbreviation: "LZH", group: "W", primaryColor: "#0e7490", wins: 0, losses: 1, streak: "L1", pointsFor: 86, pointsAgainst: 107,
+      roster: [{ username: "Dashuciha0987", position: "PG", gp: 1, ppg: 12.0, rpg: 0.0, apg: 9.0, spg: 0.0, bpg: 0.0 }, { username: "OnivleM", position: "SG", gp: 1, ppg: 46.0, rpg: 5.0, apg: 4.0, spg: 0.0, bpg: 0.0 }, { username: "vtullas", position: "SF", gp: 1, ppg: 5.0, rpg: 0.0, apg: 5.0, spg: 0.0, bpg: 0.0 }, { username: "minimalsangar12", position: "PF", gp: 1, ppg: 18.0, rpg: 2.0, apg: 4.0, spg: 0.0, bpg: 1.0 }, { username: "lazhardi", position: "PF", gp: 1, ppg: 6.0, rpg: 8.0, apg: 3.0, spg: 1.0, bpg: 2.0 }] },
+    { id: "valorax",     name: "Team Valorax",           abbreviation: "VLX", group: "W", primaryColor: "#b45309", wins: 0, losses: 2, streak: "L2", pointsFor: 172, pointsAgainst: 237,
+      roster: [{ username: "wolfykiller123", position: "PG", gp: 1, ppg: 26.0, rpg: 1.0, apg: 3.0, spg: 0.0, bpg: 0.0 }, { username: "Robloxiand7j3e5a7m", position: "SG", gp: 1, ppg: 37.0, rpg: 2.0, apg: 4.0, spg: 0.0, bpg: 0.0 }, { username: "PanciGosong232", position: "SF", gp: 1, ppg: 13.0, rpg: 1.0, apg: 11.0, spg: 0.0, bpg: 2.0 }, { username: "Valoraxk", position: "PF", gp: 1, ppg: 29.0, rpg: 4.0, apg: 8.0, spg: 0.0, bpg: 1.0 }, { username: "meruemoes", position: "C", gp: 1, ppg: 7.0, rpg: 9.0, apg: 6.0, spg: 1.0, bpg: 0.0 }] },
+    { id: "erpangaming", name: "Team Erpangamingpro",    abbreviation: "EPG", group: "W", primaryColor: "#be185d", wins: 0, losses: 1, streak: "L1", pointsFor: 57, pointsAgainst: 132,
+      roster: [{ username: "yantomom", position: "SG", gp: 1, ppg: 3.0, rpg: 0.0, apg: 2.0, spg: 0.0, bpg: 0.0 }, { username: "S0meR4ndomGuyisHere", position: "SG", gp: 1, ppg: 20.0, rpg: 4.0, apg: 8.0, spg: 2.0, bpg: 0.0 }, { username: "beglan00", position: "SF", gp: 1, ppg: 0.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 }, { username: "12345Detroi", position: "PF", gp: 1, ppg: 14.0, rpg: 1.0, apg: 4.0, spg: 0.0, bpg: 1.0 }, { username: "erpangamingpro", position: "C", gp: 1, ppg: 13.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 }] },
     // ---- Wilayah Timur ("E")
-    { id: "aokijimera",  name: "Team Aokijimera",        abbreviation: "AOK", group: "E", primaryColor: "#ea580c", wins: 1, losses: 0, streak: "W1", pointsFor: 0, pointsAgainst: 0 },
+    { id: "aokijimera",  name: "Team Aokijimera",        abbreviation: "AOK", group: "E", primaryColor: "#ea580c", wins: 2, losses: 0, streak: "W2", pointsFor: 125, pointsAgainst: 96 },
     { id: "indogali",    name: "Team Indog_ali",         abbreviation: "IND", group: "E", primaryColor: "#0369a1", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0 },
     { id: "camertom",    name: "Team Camertomthebottom", abbreviation: "CTB", group: "E", primaryColor: "#4d7c0f", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0 },
     { id: "privet",      name: "Team Privet",            abbreviation: "PRV", group: "E", primaryColor: "#6d28d9", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0 },
     { id: "bobaenaks",   name: "Team Boba Enaks",        abbreviation: "BBE", group: "E", primaryColor: "#a16207", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0 },
-    { id: "realyano",    name: "Team realyanokoji123",   abbreviation: "RYK", group: "E", primaryColor: "#0f766e", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0 },
-    { id: "markush",     name: "Team Markush",           abbreviation: "MKS", group: "E", primaryColor: "#9f1239", wins: 0, losses: 1, streak: "L1", pointsFor: 0, pointsAgainst: 0 },
+    { id: "realyano",    name: "Team realyanokoji123",   abbreviation: "RYK", group: "E", primaryColor: "#0f766e", wins: 0, losses: 1, streak: "L1", pointsFor: 0, pointsAgainst: 0 },
+    { id: "markush",     name: "Team Markush",           abbreviation: "MKS", group: "E", primaryColor: "#9f1239", wins: 0, losses: 1, streak: "L1", pointsFor: 96, pointsAgainst: 125 },
     // Contoh field opsional / optional fields:
     // { id: "xxx", name: "Team X", abbreviation: "XXX", group: "W", primaryColor: "#123456", secondaryColor: "#abcdef",
     //   wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0,
@@ -66,6 +72,13 @@ const HARDCODED_DATA = {
 
   /* --------------------------------------------------------------- SCHEDULE */
   schedule: [
+    { id: "g1", status: "final", date: "2026-12-19", time: "19:12", tz: "WIB", home: "fajar", away: "erpangaming", homeScore: 132, awayScore: 57, homeQ: [37, 31, 29, 35], awayQ: [8, 21, 15, 13], mvp: "Aldrian26", mvpLine: "54 PTS · 8 AST · 3 STL · 16/20 3PT", stream: { status: "none" } },
+    { id: "g2", status: "final", date: "2026-12-19", time: "19:12", tz: "WIB", home: "valorax", away: "sempakijo", homeScore: 106, awayScore: 148, homeQ: [26, 25, 30, 31], awayQ: [32, 42, 32, 42], mvp: "redx95", mvpLine: "68 PTS · 7 AST · 4 STL · 22/24 3PT", stream: { status: "none" } },
+    { id: "g3", status: "final", date: "2026-12-19", time: "19:12", tz: "WIB", home: "aokijimera", away: "markush", homeScore: 125, awayScore: 96, stream: { status: "none" } },
+    { id: "g4", status: "final", date: "2026-12-20", time: "22:20", tz: "WIB", home: "lazhardi", away: "noel", homeScore: 86, awayScore: 107, homeQ: [19, 16, 22, 32], awayQ: [28, 25, 29, 25], mvp: "RoxxyDear", mvpLine: "54 PTS · 4 AST · 6 STL · 18/21 3PT", stream: { status: "none" } },
+    { id: "g5", status: "final", date: "2026-12-20", time: "22:20", tz: "WIB", home: "aokijimera", away: "realyano", homeScore: 20, awayScore: 0, forfeit: true, note: "Forfeit: not enough players for the losing team.", stream: { status: "none" } },
+    { id: "g6", status: "final", date: "2026-12-20", time: "22:20", tz: "WIB", home: "fajar", away: "valorax", homeScore: 89, awayScore: 66, homeQ: [26, 17, 21, 25], awayQ: [18, 19, 16, 13], mvp: "ABordPlayz", mvpLine: "25 PTS · 4 AST · 5/9 3PT", stream: { status: "none" } },
+
     // Contoh / example (hapus tanda // untuk memakai):
     // { id: "g1", status: "upcoming", date: "2026-12-27", time: "20:00", tz: "WIB", home: "fajar", away: "noel",
     //   court: "Main Court", server: "Singapore", featured: "Opening night", stream: { status: "none" } },
@@ -73,26 +86,149 @@ const HARDCODED_DATA = {
     // { id: "g2", status: "final", date: "2026-12-20", time: "20:00", tz: "WIB", home: "aokijimera", away: "markush",
     //   homeScore: 52, awayScore: 44, homeQ: [14, 12, 13, 13], awayQ: [10, 11, 12, 11],
     //   court: "Main Court", server: "Singapore", mvp: "NamaPemain", mvpLine: "20 PTS · 6 REB", stream: { status: "vod", url: "https://..." } },
+    // Forfeit: homeScore 20, awayScore 0 (pemenang = skor lebih tinggi), forfeit: true, note: "alasan". UI menampilkan FFW / FFL.
+    // court, server, homeQ, awayQ, mvp, mvpLine semuanya opsional.
     // status "live": tambahkan quarter: "Q3", clock: "04:12", homeScore, awayScore.
     // stream: { status: "none" } | { status: "live", url } | { status: "scheduled", url, channel: "PBL TV" } | { status: "vod", url }
   ],
 
   /* ----------------------------------------------------------- STAT LEADERS */
   statLeaders: {
-    // Contoh: PPG: [{ username: "NamaRoblox", teamId: "fajar", gp: 1, value: 18.0 }],
-    PPG: [],
-    APG: [],
-    RPG: [],
-    SPG: [],
-    BPG: [],
-    "3P%": [],
+    // Dihitung dari box score yang sudah ada (Match 1, 2, 4). 3P% hanya pemain dengan minimal 3 percobaan.
+    "PPG": [
+      { username: "redx95", teamId: "sempakijo", gp: 1, value: 68 },
+      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 54 },
+      { username: "RoxxyDear", teamId: "noel", gp: 1, value: 54 },
+      { username: "OnivleM", teamId: "lazhardi", gp: 1, value: 46 },
+      { username: "Robloxiand7j3e5a7m", teamId: "valorax", gp: 1, value: 37 },
+      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 36 },
+      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 29 },
+      { username: "r1z4an_2", teamId: "sempakijo", gp: 1, value: 27 },
+      { username: "wolfykiller123", teamId: "valorax", gp: 1, value: 26 },
+      { username: "Ryodivaio2011", teamId: "noel", gp: 1, value: 23 },
+      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 21 },
+      { username: "tzuizm", teamId: "fajar", gp: 1, value: 21 },
+      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 20 },
+      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 18 },
+      { username: "12345Detroi", teamId: "erpangaming", gp: 1, value: 14 },
+      { username: "erpangamingpro", teamId: "erpangaming", gp: 1, value: 13 },
+      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 13 },
+      { username: "AbdienSa", teamId: "sempakijo", gp: 1, value: 12 },
+      { username: "Dashuciha0987", teamId: "lazhardi", gp: 1, value: 12 },
+      { username: "fajarskynet20", teamId: "fajar", gp: 1, value: 10 },
+      { username: "meruemoes", teamId: "valorax", gp: 1, value: 7 },
+      { username: "sabersus", teamId: "fajar", gp: 1, value: 6 },
+      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 6 },
+      { username: "UCANTGUARDMEEEEOP", teamId: "sempakijo", gp: 1, value: 5 },
+      { username: "vtullas", teamId: "lazhardi", gp: 1, value: 5 },
+      { username: "yantomom", teamId: "erpangaming", gp: 1, value: 3 },
+    ],
+    "APG": [
+      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 17 },
+      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 13 },
+      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 11 },
+      { username: "r1z4an_2", teamId: "sempakijo", gp: 1, value: 11 },
+      { username: "tzuizm", teamId: "fajar", gp: 1, value: 9 },
+      { username: "Dashuciha0987", teamId: "lazhardi", gp: 1, value: 9 },
+      { username: "Ryodivaio2011", teamId: "noel", gp: 1, value: 9 },
+      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 8 },
+      { username: "fajarskynet20", teamId: "fajar", gp: 1, value: 8 },
+      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 8 },
+      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 8 },
+      { username: "redx95", teamId: "sempakijo", gp: 1, value: 7 },
+      { username: "meruemoes", teamId: "valorax", gp: 1, value: 6 },
+      { username: "vtullas", teamId: "lazhardi", gp: 1, value: 5 },
+      { username: "12345Detroi", teamId: "erpangaming", gp: 1, value: 4 },
+      { username: "Robloxiand7j3e5a7m", teamId: "valorax", gp: 1, value: 4 },
+      { username: "OnivleM", teamId: "lazhardi", gp: 1, value: 4 },
+      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 4 },
+      { username: "RoxxyDear", teamId: "noel", gp: 1, value: 4 },
+      { username: "wolfykiller123", teamId: "valorax", gp: 1, value: 3 },
+      { username: "AbdienSa", teamId: "sempakijo", gp: 1, value: 3 },
+      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 3 },
+      { username: "sabersus", teamId: "fajar", gp: 1, value: 2 },
+      { username: "yantomom", teamId: "erpangaming", gp: 1, value: 2 },
+      { username: "beglan00", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "erpangamingpro", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "UCANTGUARDMEEEEOP", teamId: "sempakijo", gp: 1, value: 1 },
+    ],
+    "RPG": [
+      { username: "meruemoes", teamId: "valorax", gp: 1, value: 9 },
+      { username: "tzuizm", teamId: "fajar", gp: 1, value: 8 },
+      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 8 },
+      { username: "fajarskynet20", teamId: "fajar", gp: 1, value: 5 },
+      { username: "AbdienSa", teamId: "sempakijo", gp: 1, value: 5 },
+      { username: "OnivleM", teamId: "lazhardi", gp: 1, value: 5 },
+      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 4 },
+      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 4 },
+      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 4 },
+      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 3 },
+      { username: "sabersus", teamId: "fajar", gp: 1, value: 2 },
+      { username: "Robloxiand7j3e5a7m", teamId: "valorax", gp: 1, value: 2 },
+      { username: "r1z4an_2", teamId: "sempakijo", gp: 1, value: 2 },
+      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 2 },
+      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 1 },
+      { username: "beglan00", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "12345Detroi", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "erpangamingpro", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "wolfykiller123", teamId: "valorax", gp: 1, value: 1 },
+      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 1 },
+      { username: "redx95", teamId: "sempakijo", gp: 1, value: 1 },
+      { username: "UCANTGUARDMEEEEOP", teamId: "sempakijo", gp: 1, value: 1 },
+    ],
+    "SPG": [
+      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 9 },
+      { username: "RoxxyDear", teamId: "noel", gp: 1, value: 6 },
+      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 4 },
+      { username: "redx95", teamId: "sempakijo", gp: 1, value: 4 },
+      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 3 },
+      { username: "tzuizm", teamId: "fajar", gp: 1, value: 2 },
+      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 2 },
+      { username: "sabersus", teamId: "fajar", gp: 1, value: 1 },
+      { username: "meruemoes", teamId: "valorax", gp: 1, value: 1 },
+      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 1 },
+      { username: "Ryodivaio2011", teamId: "noel", gp: 1, value: 1 },
+    ],
+    "BPG": [
+      { username: "fajarskynet20", teamId: "fajar", gp: 1, value: 5 },
+      { username: "tzuizm", teamId: "fajar", gp: 1, value: 4 },
+      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 2 },
+      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 2 },
+      { username: "12345Detroi", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 1 },
+      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 1 },
+    ],
+    "3P%": [
+      { username: "tzuizm", teamId: "fajar", gp: 1, value: 100.0 },
+      { username: "redx95", teamId: "sempakijo", gp: 1, value: 91.7 },
+      { username: "wolfykiller123", teamId: "valorax", gp: 1, value: 88.9 },
+      { username: "RoxxyDear", teamId: "noel", gp: 1, value: 85.7 },
+      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 80.0 },
+      { username: "OnivleM", teamId: "lazhardi", gp: 1, value: 80.0 },
+      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 80.0 },
+      { username: "Ryodivaio2011", teamId: "noel", gp: 1, value: 80.0 },
+      { username: "Robloxiand7j3e5a7m", teamId: "valorax", gp: 1, value: 78.6 },
+      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 77.8 },
+      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 75.0 },
+      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 73.3 },
+      { username: "sabersus", teamId: "fajar", gp: 1, value: 66.7 },
+      { username: "r1z4an_2", teamId: "sempakijo", gp: 1, value: 66.7 },
+      { username: "Dashuciha0987", teamId: "lazhardi", gp: 1, value: 66.7 },
+      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 46.2 },
+      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 33.3 },
+    ],
   },
 
   /* ------------------------------------------------------------------ STAFF */
   staff: [
-    // Contoh / example:
-    // { id: "st1", robloxUsername: "NamaRoblox", displayName: "Nama", discordTag: "discord_handle",
-    //   role: "Commissioner", department: "Commissioners", region: "WIB · UTC+7", bio: "Satu kalimat singkat." },
+    // displayName, discordTag, bio opsional. Kalau discordTag diisi, tombol copy Discord muncul.
+    { id: "st1", robloxUsername: "Second", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
+    { id: "st2", robloxUsername: "icy", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
+    { id: "st3", robloxUsername: "tzu", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
+    { id: "st4", robloxUsername: "joko", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
+    { id: "st5", robloxUsername: "privet", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
+    { id: "st6", robloxUsername: "darel", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
+    { id: "st7", robloxUsername: "ell", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
   ],
 };
 
@@ -113,15 +249,16 @@ const LEAGUE_CONFIG = {
   // The top `qualifiersPerGroup` teams of each wilayah reach the knockout bracket.
   groups: ["W", "E"],
   qualifiersPerGroup: 4,
-  discordInviteUrl: "https://discord.gg/your-invite",
+  discordInviteUrl: "https://discord.gg/YRxMCVn8S",
   robloxGroupUrl: "https://www.roblox.com/communities/0000000/PBL",
 
   // Role colours used for staff pills (department -> hex)
   departmentColors: {
-    Commissioners: "#E5B567",
+    Staff: "#E5B567",
     Referees: "#8EC5F5",
     "Media & GFX": "#E58FA3",
     Streamers: "#8FD3B0",
+    Helpers: "#8EC5F5",
     "Franchise Owners": "#F2994A",
   },
 
@@ -152,7 +289,7 @@ const NAV_LINKS = [
 const TEAMS_BY_ID = {};
 HARDCODED_DATA.teams.forEach((t) => (TEAMS_BY_ID[t.id] = { roster: [], secondaryColor: "", motto: "", gm: "", owner: "", recruitment: "Open Tryouts", ...t }));
 const POS_COLORS = { PG: "#38bdf8", SG: "#a78bfa", SF: "#34d399", PF: "#fbbf24", C: "#f87171" };
-const DEPT_ICONS = { Commissioners: Crown, Referees: Flag, "Media & GFX": Palette, Streamers: Mic, "Franchise Owners": Briefcase };
+const DEPT_ICONS = { Staff: Crown, Referees: Flag, "Media & GFX": Palette, Streamers: Mic, Helpers: Users, "Franchise Owners": Briefcase };
 
 /** YYYY-MM-DD for "today" in the league's time zone. */
 const todayIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -217,20 +354,6 @@ const alpha = (hex, a) => {
   return `rgba(${r},${g},${b},${a})`;
 };
 const legible = (hex) => (luminance(hex) < 0.18 ? mix(hex, "#ffffff", 0.4) : hex);
-
-const initialsOf = (name) => {
-  const parts = name
-    .replace(/[_\d]+/g, " ")
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .trim()
-    .split(/\s+/);
-  return ((parts[0]?.[0] || "?") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase();
-};
-const hueOf = (s) => {
-  let h = 0;
-  for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return h;
-};
 
 const parseDate = (d) => new Date(`${d}T00:00:00Z`);
 const fmtDate = (d, opts) => parseDate(d).toLocaleDateString("en-US", { timeZone: "UTC", ...opts });
@@ -413,45 +536,6 @@ function Logo({ size = 36 }) {
       <rect width="40" height="40" fill="var(--accent)" />
       <text x="20" y="26" textAnchor="middle" fontFamily="Archivo, Arial, sans-serif" fontWeight="800" fontSize="17" textLength="30" lengthAdjust="spacingAndGlyphs" fill="var(--accent-fg)">PBL</text>
     </svg>
-  );
-}
-
-/** Initials avatar in the team colour. `size` makes a fixed-size chip; without it the frame fills its container as a square. */
-function PlayerAvatar({ username, size, color, className = "" }) {
-  const hue = hueOf(username);
-  const box = size ? { width: size, height: size } : undefined;
-  return (
-    <span
-      className={`relative inline-block shrink-0 overflow-hidden bg-[color:var(--hover)] ${size ? "" : "block aspect-square w-full"} ${className}`}
-      style={box}
-    >
-      <span
-        role="img"
-        aria-label={`${username} initials`}
-        className="absolute inset-0 grid place-items-center font-bold"
-        style={{ background: color ? alpha(color, 0.22) : `hsl(${hue} 22% 38%)`, color: color ? "var(--fg)" : "#f3f3ef", fontSize: size ? size * 0.36 : "clamp(1.5rem, 4vw, 2.5rem)" }}
-      >
-        {initialsOf(username)}
-      </span>
-    </span>
-  );
-}
-
-function InitialChip({ name, size = 32, color }) {
-  const hue = hueOf(name);
-  return (
-    <span
-      className="pb-num inline-flex shrink-0 items-center justify-center border border-white/10 font-bold text-white/90"
-      style={{
-        width: size,
-        height: size,
-        fontSize: size * 0.34,
-        background: color ? alpha(color, 0.3) : `hsl(${hue} 20% 34%)`,
-      }}
-      aria-hidden="true"
-    >
-      {initialsOf(name)}
-    </span>
   );
 }
 
@@ -708,7 +792,7 @@ function FeaturedGame({ games }) {
         {side(away)}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--line)] pt-4">
-        <span className="flex items-center gap-1.5 text-sm text-[color:var(--mute)]"><MapPin size={13} aria-hidden="true" /> {g.court}, {g.server}</span>
+        {g.court || g.server ? <span className="flex items-center gap-1.5 text-sm text-[color:var(--mute)]"><MapPin size={13} aria-hidden="true" /> {[g.court, g.server].filter(Boolean).join(", ")}</span> : <span />}
         {g.stream && g.stream.url && g.stream.status !== "none" && (
           <a href={g.stream.url} target="_blank" rel="noopener noreferrer" className="pb-cut pb-accent-bg pb-display inline-flex items-center gap-2 px-4 py-1.5 text-lg hover:brightness-110">
             <Tv size={15} aria-hidden="true" /> Watch stream
@@ -808,8 +892,7 @@ function TeamModal({ team, leagueRank, groupRank, onClose }) {
   ];
   const row = (p) => (
     <li key={p.id || p.username} className="flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--hover)]">
-      <span className="pb-num w-7 text-right text-sm text-[color:var(--faint)]">#{p.number}</span>
-      <PlayerAvatar username={p.username} size={30} color={team.primaryColor} />
+      <span className="pb-num w-7 text-right text-sm text-[color:var(--faint)]">{p.number != null ? `#${p.number}` : ""}</span>
       <span className="min-w-0 flex-1 truncate text-sm font-semibold">{p.username}</span>
       <span className="pb-num px-2 py-0.5 text-xs font-bold" style={{ color: POS_COLORS[p.position], background: alpha(POS_COLORS[p.position], 0.12) }}>
         {p.position}
@@ -867,7 +950,6 @@ function TeamModal({ team, leagueRank, groupRank, onClose }) {
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {team.gm && (
             <div className="flex items-center gap-3 border border-[color:var(--line)] bg-[color:var(--sunk)] p-3">
-              <InitialChip name={team.gm} size={36} />
               <div className="min-w-0">
                 <p className="pb-num text-xs text-[color:var(--faint)]">General Manager</p>
                 <p className="truncate text-sm font-semibold">{team.gm}</p>
@@ -876,7 +958,6 @@ function TeamModal({ team, leagueRank, groupRank, onClose }) {
             )}
             {team.owner && (
               <div className="flex items-center gap-3 border border-[color:var(--line)] bg-[color:var(--sunk)] p-3">
-                <PlayerAvatar username={team.owner} size={36} color={team.primaryColor} />
                 <div className="min-w-0">
                   <p className="pb-num text-xs text-[color:var(--faint)]">Franchise Owner</p>
                   <p className="truncate text-sm font-semibold">{team.owner}</p>
@@ -1227,8 +1308,9 @@ function GameCard({ game }) {
       </div>
     </div>
   );
+  const ff = !!game.forfeit;
   const score = (n, win) => (
-    <span className={`pb-display text-5xl ${win ? "" : "text-[color:var(--dim)]"}`}>{n}</span>
+    <span className={`pb-display ${ff ? "text-4xl" : "text-5xl"} ${win ? "" : "text-[color:var(--dim)]"}`}>{ff ? (win ? "FFW" : "FFL") : n}</span>
   );
 
   return (
@@ -1239,7 +1321,7 @@ function GameCard({ game }) {
             <span className="pb-dot inline-block h-2 w-2 rounded-full bg-[color:var(--accent)]" /> Live, {game.quarter} {game.clock}
           </span>
         ) : final ? (
-          <span className="pb-num text-[color:var(--mute)]">Final</span>
+          <span className="pb-num text-[color:var(--mute)]">{game.forfeit ? "Final · Forfeit" : "Final"}</span>
         ) : (
           <span className="pb-num flex items-center gap-1.5 text-[color:var(--mute)]"><Clock size={13} aria-hidden="true" /> {game.time} {game.tz}</span>
         )}
@@ -1263,7 +1345,9 @@ function GameCard({ game }) {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="flex items-center gap-1.5 text-sm text-[color:var(--mute)]"><MapPin size={13} aria-hidden="true" /> {game.court}, {game.server} server</p>
+        {game.court || game.server ? (
+          <p className="flex items-center gap-1.5 text-sm text-[color:var(--mute)]"><MapPin size={13} aria-hidden="true" /> {[game.court, game.server && `${game.server} server`].filter(Boolean).join(", ")}</p>
+        ) : <span />}
         <div className="flex items-center gap-2">
           <StreamBadge game={game} />
           {final && (
@@ -1297,14 +1381,14 @@ function GameCard({ game }) {
                     <tr key={t.id} className="border-t border-[color:var(--line2)]">
                       <td className={`py-1.5 font-bold ${win ? "" : "text-[color:var(--mute)]"}`}>{t.abbreviation}</td>
                       {(hasQ ? q : []).map((v, i) => <td key={i} className="py-1.5 text-right text-[color:var(--mute)]">{v}</td>)}
-                      <td className={`py-1.5 text-right font-bold ${win ? "" : "text-[color:var(--mute)]"}`}>{total}</td>
+                      <td className={`py-1.5 text-right font-bold ${win ? "" : "text-[color:var(--mute)]"}`}>{ff ? (win ? "FFW" : "FFL") : total}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              {game.note && <p className="mt-3 border-t border-[color:var(--line2)] pt-3 text-sm text-[color:var(--mute)]">{game.note}</p>}
               {game.mvp && (
                 <div className="mt-3 flex items-center gap-3 border-t border-[color:var(--line2)] pt-3">
-                  <InitialChip name={game.mvp} size={32} />
                   <div className="min-w-0">
                     <p className="text-sm font-semibold pb-accent-text">Game MVP</p>
                     <p className="truncate text-sm font-semibold">{game.mvp}</p>
@@ -1409,10 +1493,7 @@ function StatLeaders({ cfg, onSelectTeam }) {
             <div className="relative overflow-hidden border-t-8 bg-[color:var(--panel)] p-5 lg:col-span-5" style={{ borderTopColor: firstTeam.primaryColor }}>
               <p className="relative mb-4 flex items-center gap-2 text-sm font-semibold pb-accent2-text"><Target size={14} aria-hidden="true" /> League leader, {meta.full.toLowerCase()}</p>
               <div className="relative flex gap-4">
-                <div className="w-32 shrink-0 sm:w-36">
-                  <PlayerAvatar username={first.username} />
-                </div>
-                <div className="min-w-0 self-end">
+                <div className="min-w-0">
                   <h3 className="pb-display break-words text-3xl font-extrabold leading-[0.95] tracking-tight sm:text-4xl">{first.username}</h3>
                   <button type="button" onClick={() => onSelectTeam(firstTeam.id)} className="mt-3 inline-flex items-center gap-2 text-left hover:opacity-80">
                     <span className="text-sm text-[color:var(--soft)]">{firstTeam.name}</span>
@@ -1447,7 +1528,6 @@ function StatLeaders({ cfg, onSelectTeam }) {
                       <button type="button" onClick={() => onSelectTeam(t.id)} className="group relative flex min-w-0 flex-1 items-center px-4 py-3.5 text-left hover:bg-[color:var(--hover)]">
                         <span className="pb-num w-8 text-sm text-[color:var(--faint)]">{i + 2}</span>
                         <span className="flex min-w-0 flex-1 items-center gap-3">
-                          <PlayerAvatar username={r.username} size={34} color={t.primaryColor} />
                           <span className="min-w-0">
                             <span className="block truncate text-sm font-semibold">{r.username}</span>
                             <span className="mt-0.5 flex items-center gap-2">
@@ -1477,7 +1557,7 @@ function StatLeaders({ cfg, onSelectTeam }) {
 function StaffCard({ s, color, onCopy }) {
   const [copied, setCopied] = useState(false);
   const Icon = DEPT_ICONS[s.department] || Crown;
-  const handle = `@${s.discordTag}`;
+  const handle = s.discordTag ? `@${s.discordTag}` : "";
   const copy = async () => {
     const ok = await copyText(handle);
     if (ok) {
@@ -1496,14 +1576,13 @@ function StaffCard({ s, color, onCopy }) {
           <Icon size={14} aria-hidden="true" /> {s.role}
         </p>
         <div className="mt-2 flex items-center gap-3">
-          <PlayerAvatar username={s.robloxUsername} size={52} color={color} />
           <h3 className="pb-display break-words text-4xl">{s.robloxUsername}</h3>
         </div>
-        <p className="mt-1 text-sm text-[color:var(--faint)]">{s.displayName}, {s.department}</p>
-        <p className="mt-3 max-w-prose text-sm leading-relaxed text-[color:var(--mute)]">{s.bio}</p>
+        <p className="mt-1 text-sm text-[color:var(--faint)]">{[s.displayName, s.department].filter(Boolean).join(", ")}</p>
+        {s.bio && <p className="mt-3 max-w-prose text-sm leading-relaxed text-[color:var(--mute)]">{s.bio}</p>}
       </div>
       <div className="flex flex-row items-center gap-2 md:flex-col md:items-end">
-        <button
+        {handle && <button
           type="button"
           onClick={copy}
           aria-label={`Copy Discord handle ${handle}`}
@@ -1511,7 +1590,7 @@ function StaffCard({ s, color, onCopy }) {
         >
           <span className="pb-num text-sm">{copied ? "Copied" : handle}</span>
           {copied ? <Check size={14} className="shrink-0 text-[color:var(--good)]" aria-hidden="true" /> : <Copy size={14} className="shrink-0 text-[color:var(--faint)]" aria-hidden="true" />}
-        </button>
+        </button>}
         <span className="flex items-center gap-1.5 text-sm text-[color:var(--faint)]"><Globe size={12} aria-hidden="true" /> {s.region}</span>
       </div>
     </article>
@@ -1528,7 +1607,7 @@ function Staff({ cfg, onCopy }) {
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionHeader
           title="Staff"
-          subtitle="Commissioners, referees, media, broadcasters and franchise owners. Tap a handle to copy it."
+          subtitle="League staff, helpers, referees, media, broadcasters and franchise owners. Tap a handle to copy it."
         />
         <div className="mb-8">
           <Segmented
