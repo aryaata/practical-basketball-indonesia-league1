@@ -30,16 +30,16 @@ const HARDCODED_DATA = {
   teams: [
     // ---- Wilayah Barat ("W")
     { id: "fajar",       name: "Team Fajar",             abbreviation: "FJR", group: "W", primaryColor: "#c8202b", wins: 2, losses: 0, streak: "W2", pointsFor: 221, pointsAgainst: 123,
-      roster: [{ username: "SenaLonzo", position: "PG", gp: 1, ppg: 21.0, rpg: 4.0, apg: 13.0, spg: 4.0, bpg: 0.0 }, { username: "sabersus", position: "PG", gp: 1, ppg: 6.0, rpg: 2.0, apg: 2.0, spg: 1.0, bpg: 0.0 }, { username: "Aldrian26", position: "SG", gp: 1, ppg: 54.0, rpg: 1.0, apg: 8.0, spg: 3.0, bpg: 0.0 }, { username: "tzuizm", position: "SF", gp: 1, ppg: 21.0, rpg: 8.0, apg: 9.0, spg: 2.0, bpg: 4.0 }, { username: "fajarskynet20", position: "PF", gp: 1, ppg: 10.0, rpg: 5.0, apg: 8.0, spg: 0.0, bpg: 5.0 }] },
+      roster: [{ username: "SenaLonzo", position: "PG", gp: 1, ppg: 21.0, rpg: 4.0, apg: 13.0, spg: 4.0, bpg: 0.0 }, { username: "sabersus", position: "PG", gp: 1, ppg: 6.0, rpg: 2.0, apg: 2.0, spg: 1.0, bpg: 0.0 }, { username: "Aldrian26", position: "SG", gp: 1, ppg: 54.0, rpg: 1.0, apg: 8.0, spg: 3.0, bpg: 0.0 }, { username: "tzuizm", position: "SF", gp: 1, ppg: 21.0, rpg: 8.0, apg: 9.0, spg: 2.0, bpg: 4.0 }, { username: "fajarskynet20", position: "PF/C", gp: 1, ppg: 10.0, rpg: 5.0, apg: 8.0, spg: 0.0, bpg: 5.0 }, { username: "ABordPlayz", position: "SG", gp: 0 }, { username: "IcyM14", position: "SF", gp: 0 }] },
     { id: "sempakijo",   name: "Team Sempak Ijo",        abbreviation: "SIJ", group: "W", primaryColor: "#15803d", wins: 1, losses: 0, streak: "W1", pointsFor: 148, pointsAgainst: 106,
       roster: [{ username: "Enzopesona", position: "PG", gp: 1, ppg: 36.0, rpg: 3.0, apg: 17.0, spg: 9.0, bpg: 0.0 }, { username: "r1z4an_2", position: "SG", gp: 1, ppg: 27.0, rpg: 2.0, apg: 11.0, spg: 0.0, bpg: 0.0 }, { username: "redx95", position: "SG", gp: 1, ppg: 68.0, rpg: 1.0, apg: 7.0, spg: 4.0, bpg: 0.0 }, { username: "UCANTGUARDMEEEEOP", position: "SF", gp: 1, ppg: 5.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 }, { username: "AbdienSa", position: "C", gp: 1, ppg: 12.0, rpg: 5.0, apg: 3.0, spg: 0.0, bpg: 0.0 }] },
     { id: "noel",        name: "Team Noel",              abbreviation: "NOL", group: "W", primaryColor: "#1d4ed8", wins: 1, losses: 0, streak: "W1", pointsFor: 107, pointsAgainst: 86,
-      roster: [{ username: "RoxxyDear", position: "PG", gp: 1, ppg: 54.0, rpg: 0.0, apg: 4.0, spg: 6.0, bpg: 0.0 }, { username: "Ryodivaio2011", position: "PG", gp: 1, ppg: 23.0, rpg: 0.0, apg: 9.0, spg: 1.0, bpg: 0.0 }] },
+      roster: [{ username: "RoxxyDear", position: "PG", gp: 1, ppg: 54.0, rpg: 0.0, apg: 4.0, spg: 6.0, bpg: 0.0 }, { username: "Ryodivaio2011", position: "PG", gp: 1, ppg: 23.0, rpg: 0.0, apg: 9.0, spg: 1.0, bpg: 0.0 }, { username: "AlolsTrancl", position: "SG", gp: 0 }, { username: "BOY_INDOJATENG", position: "SF", gp: 0 }, { username: "NoellAlt", position: "PF", gp: 0 }] },
     { id: "tzy27",       name: "Team tzy_27",            abbreviation: "TZY", group: "W", primaryColor: "#7c3aed", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0 },
     { id: "lazhardi",    name: "Team Lazhardi",          abbreviation: "LZH", group: "W", primaryColor: "#0e7490", wins: 0, losses: 1, streak: "L1", pointsFor: 86, pointsAgainst: 107,
       roster: [{ username: "Dashuciha0987", position: "PG", gp: 1, ppg: 12.0, rpg: 0.0, apg: 9.0, spg: 0.0, bpg: 0.0 }, { username: "OnivleM", position: "SG", gp: 1, ppg: 46.0, rpg: 5.0, apg: 4.0, spg: 0.0, bpg: 0.0 }, { username: "vtullas", position: "SF", gp: 1, ppg: 5.0, rpg: 0.0, apg: 5.0, spg: 0.0, bpg: 0.0 }, { username: "minimalsangar12", position: "PF", gp: 1, ppg: 18.0, rpg: 2.0, apg: 4.0, spg: 0.0, bpg: 1.0 }, { username: "lazhardi", position: "PF", gp: 1, ppg: 6.0, rpg: 8.0, apg: 3.0, spg: 1.0, bpg: 2.0 }] },
     { id: "valorax",     name: "Team Valorax",           abbreviation: "VLX", group: "W", primaryColor: "#b45309", wins: 0, losses: 2, streak: "L2", pointsFor: 172, pointsAgainst: 237,
-      roster: [{ username: "wolfykiller123", position: "PG", gp: 1, ppg: 26.0, rpg: 1.0, apg: 3.0, spg: 0.0, bpg: 0.0 }, { username: "Robloxiand7j3e5a7m", position: "SG", gp: 1, ppg: 37.0, rpg: 2.0, apg: 4.0, spg: 0.0, bpg: 0.0 }, { username: "PanciGosong232", position: "SF", gp: 1, ppg: 13.0, rpg: 1.0, apg: 11.0, spg: 0.0, bpg: 2.0 }, { username: "Valoraxk", position: "PF", gp: 1, ppg: 29.0, rpg: 4.0, apg: 8.0, spg: 0.0, bpg: 1.0 }, { username: "meruemoes", position: "C", gp: 1, ppg: 7.0, rpg: 9.0, apg: 6.0, spg: 1.0, bpg: 0.0 }] },
+      roster: [{ username: "wolfykiller123", position: "PG/SG", gp: 1, ppg: 26.0, rpg: 1.0, apg: 3.0, spg: 0.0, bpg: 0.0 }, { username: "Robloxiand7j3e5a7m", position: "SG/PF", gp: 1, ppg: 37.0, rpg: 2.0, apg: 4.0, spg: 0.0, bpg: 0.0 }, { username: "PanciGosong232", position: "SF", gp: 1, ppg: 13.0, rpg: 1.0, apg: 11.0, spg: 0.0, bpg: 2.0 }, { username: "Valoraxk", position: "PF", gp: 1, ppg: 29.0, rpg: 4.0, apg: 8.0, spg: 0.0, bpg: 1.0 }, { username: "meruemoes", position: "C", gp: 1, ppg: 7.0, rpg: 9.0, apg: 6.0, spg: 1.0, bpg: 0.0 }, { username: "lutfimaulana2204", position: "PG", gp: 0 }, { username: "bdaconhrairr", position: "SF", gp: 0 }] },
     { id: "erpangaming", name: "Team Erpangamingpro",    abbreviation: "EPG", group: "W", primaryColor: "#be185d", wins: 0, losses: 1, streak: "L1", pointsFor: 57, pointsAgainst: 132,
       roster: [{ username: "yantomom", position: "SG", gp: 1, ppg: 3.0, rpg: 0.0, apg: 2.0, spg: 0.0, bpg: 0.0 }, { username: "S0meR4ndomGuyisHere", position: "SG", gp: 1, ppg: 20.0, rpg: 4.0, apg: 8.0, spg: 2.0, bpg: 0.0 }, { username: "beglan00", position: "SF", gp: 1, ppg: 0.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 }, { username: "12345Detroi", position: "PF", gp: 1, ppg: 14.0, rpg: 1.0, apg: 4.0, spg: 0.0, bpg: 1.0 }, { username: "erpangamingpro", position: "C", gp: 1, ppg: 13.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 }] },
     // ---- Wilayah Timur ("E")
@@ -96,126 +96,126 @@ const HARDCODED_DATA = {
   statLeaders: {
     // Dihitung dari box score yang sudah ada (Match 1, 2, 4). 3P% hanya pemain dengan minimal 3 percobaan.
     "PPG": [
-      { username: "redx95", teamId: "sempakijo", gp: 1, value: 68 },
-      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 54 },
-      { username: "RoxxyDear", teamId: "noel", gp: 1, value: 54 },
-      { username: "OnivleM", teamId: "lazhardi", gp: 1, value: 46 },
-      { username: "Robloxiand7j3e5a7m", teamId: "valorax", gp: 1, value: 37 },
-      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 36 },
-      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 29 },
-      { username: "r1z4an_2", teamId: "sempakijo", gp: 1, value: 27 },
-      { username: "wolfykiller123", teamId: "valorax", gp: 1, value: 26 },
-      { username: "Ryodivaio2011", teamId: "noel", gp: 1, value: 23 },
-      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 21 },
-      { username: "tzuizm", teamId: "fajar", gp: 1, value: 21 },
-      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 20 },
-      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 18 },
-      { username: "12345Detroi", teamId: "erpangaming", gp: 1, value: 14 },
-      { username: "erpangamingpro", teamId: "erpangaming", gp: 1, value: 13 },
-      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 13 },
-      { username: "AbdienSa", teamId: "sempakijo", gp: 1, value: 12 },
-      { username: "Dashuciha0987", teamId: "lazhardi", gp: 1, value: 12 },
-      { username: "fajarskynet20", teamId: "fajar", gp: 1, value: 10 },
-      { username: "meruemoes", teamId: "valorax", gp: 1, value: 7 },
-      { username: "sabersus", teamId: "fajar", gp: 1, value: 6 },
-      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 6 },
-      { username: "UCANTGUARDMEEEEOP", teamId: "sempakijo", gp: 1, value: 5 },
-      { username: "vtullas", teamId: "lazhardi", gp: 1, value: 5 },
-      { username: "yantomom", teamId: "erpangaming", gp: 1, value: 3 },
+      { username: "redx95", position: "SG", teamId: "sempakijo", gp: 1, value: 68 },
+      { username: "Aldrian26", position: "SG", teamId: "fajar", gp: 1, value: 54 },
+      { username: "RoxxyDear", position: "PG", teamId: "noel", gp: 1, value: 54 },
+      { username: "OnivleM", position: "SG", teamId: "lazhardi", gp: 1, value: 46 },
+      { username: "Robloxiand7j3e5a7m", position: "SG/PF", teamId: "valorax", gp: 1, value: 37 },
+      { username: "Enzopesona", position: "PG", teamId: "sempakijo", gp: 1, value: 36 },
+      { username: "Valoraxk", position: "PF", teamId: "valorax", gp: 1, value: 29 },
+      { username: "r1z4an_2", position: "SG", teamId: "sempakijo", gp: 1, value: 27 },
+      { username: "wolfykiller123", position: "PG/SG", teamId: "valorax", gp: 1, value: 26 },
+      { username: "Ryodivaio2011", position: "PG", teamId: "noel", gp: 1, value: 23 },
+      { username: "SenaLonzo", position: "PG", teamId: "fajar", gp: 1, value: 21 },
+      { username: "tzuizm", position: "SF", teamId: "fajar", gp: 1, value: 21 },
+      { username: "S0meR4ndomGuyisHere", position: "SG", teamId: "erpangaming", gp: 1, value: 20 },
+      { username: "minimalsangar12", position: "PF", teamId: "lazhardi", gp: 1, value: 18 },
+      { username: "12345Detroi", position: "PF", teamId: "erpangaming", gp: 1, value: 14 },
+      { username: "erpangamingpro", position: "C", teamId: "erpangaming", gp: 1, value: 13 },
+      { username: "PanciGosong232", position: "SF", teamId: "valorax", gp: 1, value: 13 },
+      { username: "AbdienSa", position: "C", teamId: "sempakijo", gp: 1, value: 12 },
+      { username: "Dashuciha0987", position: "PG", teamId: "lazhardi", gp: 1, value: 12 },
+      { username: "fajarskynet20", position: "PF/C", teamId: "fajar", gp: 1, value: 10 },
+      { username: "meruemoes", position: "C", teamId: "valorax", gp: 1, value: 7 },
+      { username: "sabersus", position: "PG", teamId: "fajar", gp: 1, value: 6 },
+      { username: "lazhardi", position: "PF", teamId: "lazhardi", gp: 1, value: 6 },
+      { username: "UCANTGUARDMEEEEOP", position: "SF", teamId: "sempakijo", gp: 1, value: 5 },
+      { username: "vtullas", position: "SF", teamId: "lazhardi", gp: 1, value: 5 },
+      { username: "yantomom", position: "SG", teamId: "erpangaming", gp: 1, value: 3 },
     ],
     "APG": [
-      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 17 },
-      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 13 },
-      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 11 },
-      { username: "r1z4an_2", teamId: "sempakijo", gp: 1, value: 11 },
-      { username: "tzuizm", teamId: "fajar", gp: 1, value: 9 },
-      { username: "Dashuciha0987", teamId: "lazhardi", gp: 1, value: 9 },
-      { username: "Ryodivaio2011", teamId: "noel", gp: 1, value: 9 },
-      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 8 },
-      { username: "fajarskynet20", teamId: "fajar", gp: 1, value: 8 },
-      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 8 },
-      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 8 },
-      { username: "redx95", teamId: "sempakijo", gp: 1, value: 7 },
-      { username: "meruemoes", teamId: "valorax", gp: 1, value: 6 },
-      { username: "vtullas", teamId: "lazhardi", gp: 1, value: 5 },
-      { username: "12345Detroi", teamId: "erpangaming", gp: 1, value: 4 },
-      { username: "Robloxiand7j3e5a7m", teamId: "valorax", gp: 1, value: 4 },
-      { username: "OnivleM", teamId: "lazhardi", gp: 1, value: 4 },
-      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 4 },
-      { username: "RoxxyDear", teamId: "noel", gp: 1, value: 4 },
-      { username: "wolfykiller123", teamId: "valorax", gp: 1, value: 3 },
-      { username: "AbdienSa", teamId: "sempakijo", gp: 1, value: 3 },
-      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 3 },
-      { username: "sabersus", teamId: "fajar", gp: 1, value: 2 },
-      { username: "yantomom", teamId: "erpangaming", gp: 1, value: 2 },
-      { username: "beglan00", teamId: "erpangaming", gp: 1, value: 1 },
-      { username: "erpangamingpro", teamId: "erpangaming", gp: 1, value: 1 },
-      { username: "UCANTGUARDMEEEEOP", teamId: "sempakijo", gp: 1, value: 1 },
+      { username: "Enzopesona", position: "PG", teamId: "sempakijo", gp: 1, value: 17 },
+      { username: "SenaLonzo", position: "PG", teamId: "fajar", gp: 1, value: 13 },
+      { username: "PanciGosong232", position: "SF", teamId: "valorax", gp: 1, value: 11 },
+      { username: "r1z4an_2", position: "SG", teamId: "sempakijo", gp: 1, value: 11 },
+      { username: "tzuizm", position: "SF", teamId: "fajar", gp: 1, value: 9 },
+      { username: "Dashuciha0987", position: "PG", teamId: "lazhardi", gp: 1, value: 9 },
+      { username: "Ryodivaio2011", position: "PG", teamId: "noel", gp: 1, value: 9 },
+      { username: "Aldrian26", position: "SG", teamId: "fajar", gp: 1, value: 8 },
+      { username: "fajarskynet20", position: "PF/C", teamId: "fajar", gp: 1, value: 8 },
+      { username: "S0meR4ndomGuyisHere", position: "SG", teamId: "erpangaming", gp: 1, value: 8 },
+      { username: "Valoraxk", position: "PF", teamId: "valorax", gp: 1, value: 8 },
+      { username: "redx95", position: "SG", teamId: "sempakijo", gp: 1, value: 7 },
+      { username: "meruemoes", position: "C", teamId: "valorax", gp: 1, value: 6 },
+      { username: "vtullas", position: "SF", teamId: "lazhardi", gp: 1, value: 5 },
+      { username: "12345Detroi", position: "PF", teamId: "erpangaming", gp: 1, value: 4 },
+      { username: "Robloxiand7j3e5a7m", position: "SG/PF", teamId: "valorax", gp: 1, value: 4 },
+      { username: "OnivleM", position: "SG", teamId: "lazhardi", gp: 1, value: 4 },
+      { username: "minimalsangar12", position: "PF", teamId: "lazhardi", gp: 1, value: 4 },
+      { username: "RoxxyDear", position: "PG", teamId: "noel", gp: 1, value: 4 },
+      { username: "wolfykiller123", position: "PG/SG", teamId: "valorax", gp: 1, value: 3 },
+      { username: "AbdienSa", position: "C", teamId: "sempakijo", gp: 1, value: 3 },
+      { username: "lazhardi", position: "PF", teamId: "lazhardi", gp: 1, value: 3 },
+      { username: "sabersus", position: "PG", teamId: "fajar", gp: 1, value: 2 },
+      { username: "yantomom", position: "SG", teamId: "erpangaming", gp: 1, value: 2 },
+      { username: "beglan00", position: "SF", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "erpangamingpro", position: "C", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "UCANTGUARDMEEEEOP", position: "SF", teamId: "sempakijo", gp: 1, value: 1 },
     ],
     "RPG": [
-      { username: "meruemoes", teamId: "valorax", gp: 1, value: 9 },
-      { username: "tzuizm", teamId: "fajar", gp: 1, value: 8 },
-      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 8 },
-      { username: "fajarskynet20", teamId: "fajar", gp: 1, value: 5 },
-      { username: "AbdienSa", teamId: "sempakijo", gp: 1, value: 5 },
-      { username: "OnivleM", teamId: "lazhardi", gp: 1, value: 5 },
-      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 4 },
-      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 4 },
-      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 4 },
-      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 3 },
-      { username: "sabersus", teamId: "fajar", gp: 1, value: 2 },
-      { username: "Robloxiand7j3e5a7m", teamId: "valorax", gp: 1, value: 2 },
-      { username: "r1z4an_2", teamId: "sempakijo", gp: 1, value: 2 },
-      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 2 },
-      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 1 },
-      { username: "beglan00", teamId: "erpangaming", gp: 1, value: 1 },
-      { username: "12345Detroi", teamId: "erpangaming", gp: 1, value: 1 },
-      { username: "erpangamingpro", teamId: "erpangaming", gp: 1, value: 1 },
-      { username: "wolfykiller123", teamId: "valorax", gp: 1, value: 1 },
-      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 1 },
-      { username: "redx95", teamId: "sempakijo", gp: 1, value: 1 },
-      { username: "UCANTGUARDMEEEEOP", teamId: "sempakijo", gp: 1, value: 1 },
+      { username: "meruemoes", position: "C", teamId: "valorax", gp: 1, value: 9 },
+      { username: "tzuizm", position: "SF", teamId: "fajar", gp: 1, value: 8 },
+      { username: "lazhardi", position: "PF", teamId: "lazhardi", gp: 1, value: 8 },
+      { username: "fajarskynet20", position: "PF/C", teamId: "fajar", gp: 1, value: 5 },
+      { username: "AbdienSa", position: "C", teamId: "sempakijo", gp: 1, value: 5 },
+      { username: "OnivleM", position: "SG", teamId: "lazhardi", gp: 1, value: 5 },
+      { username: "SenaLonzo", position: "PG", teamId: "fajar", gp: 1, value: 4 },
+      { username: "S0meR4ndomGuyisHere", position: "SG", teamId: "erpangaming", gp: 1, value: 4 },
+      { username: "Valoraxk", position: "PF", teamId: "valorax", gp: 1, value: 4 },
+      { username: "Enzopesona", position: "PG", teamId: "sempakijo", gp: 1, value: 3 },
+      { username: "sabersus", position: "PG", teamId: "fajar", gp: 1, value: 2 },
+      { username: "Robloxiand7j3e5a7m", position: "SG/PF", teamId: "valorax", gp: 1, value: 2 },
+      { username: "r1z4an_2", position: "SG", teamId: "sempakijo", gp: 1, value: 2 },
+      { username: "minimalsangar12", position: "PF", teamId: "lazhardi", gp: 1, value: 2 },
+      { username: "Aldrian26", position: "SG", teamId: "fajar", gp: 1, value: 1 },
+      { username: "beglan00", position: "SF", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "12345Detroi", position: "PF", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "erpangamingpro", position: "C", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "wolfykiller123", position: "PG/SG", teamId: "valorax", gp: 1, value: 1 },
+      { username: "PanciGosong232", position: "SF", teamId: "valorax", gp: 1, value: 1 },
+      { username: "redx95", position: "SG", teamId: "sempakijo", gp: 1, value: 1 },
+      { username: "UCANTGUARDMEEEEOP", position: "SF", teamId: "sempakijo", gp: 1, value: 1 },
     ],
     "SPG": [
-      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 9 },
-      { username: "RoxxyDear", teamId: "noel", gp: 1, value: 6 },
-      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 4 },
-      { username: "redx95", teamId: "sempakijo", gp: 1, value: 4 },
-      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 3 },
-      { username: "tzuizm", teamId: "fajar", gp: 1, value: 2 },
-      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 2 },
-      { username: "sabersus", teamId: "fajar", gp: 1, value: 1 },
-      { username: "meruemoes", teamId: "valorax", gp: 1, value: 1 },
-      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 1 },
-      { username: "Ryodivaio2011", teamId: "noel", gp: 1, value: 1 },
+      { username: "Enzopesona", position: "PG", teamId: "sempakijo", gp: 1, value: 9 },
+      { username: "RoxxyDear", position: "PG", teamId: "noel", gp: 1, value: 6 },
+      { username: "SenaLonzo", position: "PG", teamId: "fajar", gp: 1, value: 4 },
+      { username: "redx95", position: "SG", teamId: "sempakijo", gp: 1, value: 4 },
+      { username: "Aldrian26", position: "SG", teamId: "fajar", gp: 1, value: 3 },
+      { username: "tzuizm", position: "SF", teamId: "fajar", gp: 1, value: 2 },
+      { username: "S0meR4ndomGuyisHere", position: "SG", teamId: "erpangaming", gp: 1, value: 2 },
+      { username: "sabersus", position: "PG", teamId: "fajar", gp: 1, value: 1 },
+      { username: "meruemoes", position: "C", teamId: "valorax", gp: 1, value: 1 },
+      { username: "lazhardi", position: "PF", teamId: "lazhardi", gp: 1, value: 1 },
+      { username: "Ryodivaio2011", position: "PG", teamId: "noel", gp: 1, value: 1 },
     ],
     "BPG": [
-      { username: "fajarskynet20", teamId: "fajar", gp: 1, value: 5 },
-      { username: "tzuizm", teamId: "fajar", gp: 1, value: 4 },
-      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 2 },
-      { username: "lazhardi", teamId: "lazhardi", gp: 1, value: 2 },
-      { username: "12345Detroi", teamId: "erpangaming", gp: 1, value: 1 },
-      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 1 },
-      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 1 },
+      { username: "fajarskynet20", position: "PF/C", teamId: "fajar", gp: 1, value: 5 },
+      { username: "tzuizm", position: "SF", teamId: "fajar", gp: 1, value: 4 },
+      { username: "PanciGosong232", position: "SF", teamId: "valorax", gp: 1, value: 2 },
+      { username: "lazhardi", position: "PF", teamId: "lazhardi", gp: 1, value: 2 },
+      { username: "12345Detroi", position: "PF", teamId: "erpangaming", gp: 1, value: 1 },
+      { username: "Valoraxk", position: "PF", teamId: "valorax", gp: 1, value: 1 },
+      { username: "minimalsangar12", position: "PF", teamId: "lazhardi", gp: 1, value: 1 },
     ],
     "3P%": [
-      { username: "tzuizm", teamId: "fajar", gp: 1, value: 100.0 },
-      { username: "redx95", teamId: "sempakijo", gp: 1, value: 91.7 },
-      { username: "wolfykiller123", teamId: "valorax", gp: 1, value: 88.9 },
-      { username: "RoxxyDear", teamId: "noel", gp: 1, value: 85.7 },
-      { username: "Aldrian26", teamId: "fajar", gp: 1, value: 80.0 },
-      { username: "OnivleM", teamId: "lazhardi", gp: 1, value: 80.0 },
-      { username: "minimalsangar12", teamId: "lazhardi", gp: 1, value: 80.0 },
-      { username: "Ryodivaio2011", teamId: "noel", gp: 1, value: 80.0 },
-      { username: "Robloxiand7j3e5a7m", teamId: "valorax", gp: 1, value: 78.6 },
-      { username: "SenaLonzo", teamId: "fajar", gp: 1, value: 77.8 },
-      { username: "Valoraxk", teamId: "valorax", gp: 1, value: 75.0 },
-      { username: "Enzopesona", teamId: "sempakijo", gp: 1, value: 73.3 },
-      { username: "sabersus", teamId: "fajar", gp: 1, value: 66.7 },
-      { username: "r1z4an_2", teamId: "sempakijo", gp: 1, value: 66.7 },
-      { username: "Dashuciha0987", teamId: "lazhardi", gp: 1, value: 66.7 },
-      { username: "S0meR4ndomGuyisHere", teamId: "erpangaming", gp: 1, value: 46.2 },
-      { username: "PanciGosong232", teamId: "valorax", gp: 1, value: 33.3 },
+      { username: "tzuizm", position: "SF", teamId: "fajar", gp: 1, value: 100.0 },
+      { username: "redx95", position: "SG", teamId: "sempakijo", gp: 1, value: 91.7 },
+      { username: "wolfykiller123", position: "PG/SG", teamId: "valorax", gp: 1, value: 88.9 },
+      { username: "RoxxyDear", position: "PG", teamId: "noel", gp: 1, value: 85.7 },
+      { username: "Aldrian26", position: "SG", teamId: "fajar", gp: 1, value: 80.0 },
+      { username: "OnivleM", position: "SG", teamId: "lazhardi", gp: 1, value: 80.0 },
+      { username: "minimalsangar12", position: "PF", teamId: "lazhardi", gp: 1, value: 80.0 },
+      { username: "Ryodivaio2011", position: "PG", teamId: "noel", gp: 1, value: 80.0 },
+      { username: "Robloxiand7j3e5a7m", position: "SG/PF", teamId: "valorax", gp: 1, value: 78.6 },
+      { username: "SenaLonzo", position: "PG", teamId: "fajar", gp: 1, value: 77.8 },
+      { username: "Valoraxk", position: "PF", teamId: "valorax", gp: 1, value: 75.0 },
+      { username: "Enzopesona", position: "PG", teamId: "sempakijo", gp: 1, value: 73.3 },
+      { username: "sabersus", position: "PG", teamId: "fajar", gp: 1, value: 66.7 },
+      { username: "r1z4an_2", position: "SG", teamId: "sempakijo", gp: 1, value: 66.7 },
+      { username: "Dashuciha0987", position: "PG", teamId: "lazhardi", gp: 1, value: 66.7 },
+      { username: "S0meR4ndomGuyisHere", position: "SG", teamId: "erpangaming", gp: 1, value: 46.2 },
+      { username: "PanciGosong232", position: "SF", teamId: "valorax", gp: 1, value: 33.3 },
     ],
   },
 
@@ -289,6 +289,7 @@ const NAV_LINKS = [
 // Team lookup by id. Built once from HARDCODED_DATA.teams.
 const TEAMS_BY_ID = {};
 HARDCODED_DATA.teams.forEach((t) => (TEAMS_BY_ID[t.id] = { roster: [], secondaryColor: "", motto: "", gm: "", owner: "", recruitment: "Open Tryouts", ...t }));
+const posColor = (pos) => POS_COLORS[String(pos || "").split("/")[0]];
 const POS_COLORS = { PG: "#38bdf8", SG: "#a78bfa", SF: "#34d399", PF: "#fbbf24", C: "#f87171" };
 const DEPT_ICONS = { Staff: Crown, Referees: Flag, "Media & GFX": Palette, Streamers: Mic, Helpers: Users, "Franchise Owners": Briefcase };
 
@@ -895,9 +896,7 @@ function TeamModal({ team, leagueRank, groupRank, onClose }) {
     <li key={p.id || p.username} className="flex items-center gap-3 px-4 py-2.5 hover:bg-[color:var(--hover)]">
       <span className="pb-num w-7 text-right text-sm text-[color:var(--faint)]">{p.number != null ? `#${p.number}` : ""}</span>
       <span className="min-w-0 flex-1 truncate text-sm font-semibold">{p.username}</span>
-      <span className="pb-num px-2 py-0.5 text-xs font-bold" style={{ color: POS_COLORS[p.position], background: alpha(POS_COLORS[p.position], 0.12) }}>
-        {p.position}
-      </span>
+      <PosChip pos={p.position} className="px-2" />
       {p.gp > 0 && <span className="pb-num hidden w-16 text-right text-xs text-[color:var(--mute)] md:block">{p.ppg.toFixed(1)} PPG</span>}
       <span className="hidden w-20 text-right text-xs text-[color:var(--faint)] sm:block">{p.role}</span>
     </li>
@@ -1464,13 +1463,28 @@ function Schedule({ cfg }) {
 /* ============================================================================
  * 6. Stat leaders
  * ========================================================================== */
+/** Small position badge (PG, SG, SF, PF, C or a combo like "PG/SG"). */
+function PosChip({ pos, className = "" }) {
+  const c = posColor(pos);
+  return (
+    <span className={`pb-num inline-block px-1.5 py-0.5 text-xs font-bold ${className}`} style={{ color: c, background: alpha(c, 0.12) }}>
+      {pos}
+    </span>
+  );
+}
+
 function StatLeaders({ cfg, onSelectTeam }) {
   const [cat, setCat] = useState(cfg.statCategories[0].key);
+  const [expanded, setExpanded] = useState({}); // per category: true = show everyone
   const meta = cfg.statCategories.find((c) => c.key === cat);
   const rows = (cfg.statLeaders[cat] || [])
     .filter((r) => TEAMS_BY_ID[r.teamId])
     .sort((a, b) => b.value - a.value);
   const [first, ...rest] = rows;
+  const TOP = 10; // leader card = #1, list shows #2-#10 until "View more"
+  const isOpen = !!expanded[cat];
+  const shown = isOpen ? rest : rest.slice(0, TOP - 1);
+  const hasMore = rows.length > TOP;
 
   const fmt = (v) => `${v.toFixed(meta.decimals)}${meta.suffix || ""}`;
   const firstTeam = first ? TEAMS_BY_ID[first.teamId] : null;
@@ -1496,6 +1510,7 @@ function StatLeaders({ cfg, onSelectTeam }) {
               <div className="relative flex gap-4">
                 <div className="min-w-0">
                   <h3 className="pb-display break-words text-3xl font-extrabold leading-[0.95] tracking-tight sm:text-4xl">{first.username}</h3>
+                  {first.position && <PosChip pos={first.position} className="mt-2" />}
                   <button type="button" onClick={() => onSelectTeam(firstTeam.id)} className="mt-3 inline-flex items-center gap-2 text-left hover:opacity-80">
                     <span className="text-sm text-[color:var(--soft)]">{firstTeam.name}</span>
                   </button>
@@ -1521,7 +1536,7 @@ function StatLeaders({ cfg, onSelectTeam }) {
                 <span className="w-20 text-right">{meta.key}</span>
               </div>
               <ol>
-                {rest.map((r, i) => {
+                {shown.map((r, i) => {
                   const t = TEAMS_BY_ID[r.teamId];
                   const pct = Math.max(8, (r.value / first.value) * 100);
                   return (
@@ -1533,6 +1548,7 @@ function StatLeaders({ cfg, onSelectTeam }) {
                             <span className="block truncate text-sm font-semibold">{r.username}</span>
                             <span className="mt-0.5 flex items-center gap-2">
                               <span className="pb-num text-xs text-[color:var(--faint)]">{t.abbreviation}</span>
+                              {r.position && <PosChip pos={r.position} />}
                             </span>
                           </span>
                         </span>
@@ -1544,6 +1560,16 @@ function StatLeaders({ cfg, onSelectTeam }) {
                   );
                 })}
               </ol>
+              {hasMore && (
+                <button
+                  type="button"
+                  onClick={() => setExpanded((e) => ({ ...e, [cat]: !e[cat] }))}
+                  aria-expanded={isOpen}
+                  className="pb-display flex w-full items-center justify-center gap-1.5 border-t border-[color:var(--line)] px-4 py-3 text-xl text-[color:var(--soft)] hover:bg-[color:var(--hover)] hover:text-[color:var(--fg)]"
+                >
+                  {isOpen ? "Show less" : "View more"} <ChevronDown size={14} className={`transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         )}
