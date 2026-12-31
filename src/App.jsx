@@ -729,8 +729,18 @@ function GlobalStyle() {
       .pb-sidebar::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #c2461f 0 25%, #f5a93b 25% 50%, #1ba39b 50% 75%, #d4452a 75% 100%); pointer-events: none; }
       .pb-drawer { background-image: linear-gradient(180deg, rgba(194,70,31,.22), rgba(15,111,115,.18)); }
       /* Click transition: current view fades out and lifts, the next one rises in, and a thin four-colour line runs across the top. */
-      .pb-bar { position: fixed; top: 0; right: 0; left: 0; height: 3px; z-index: 55; pointer-events: none; transform-origin: left; background: linear-gradient(90deg, #c2461f 0 25%, #f5a93b 25% 50%, #1ba39b 50% 75%, #d4452a 75% 100%); animation: pb-bar .7s cubic-bezier(.3,.7,.2,1) both; }
-      @keyframes pb-bar { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+      /* NBA-style broadcast swipe: skewed colour slabs sweep across, the section name flashes on the cover, the view swaps underneath. */
+      .pb-swipe { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 35; pointer-events: none; overflow: hidden; }
+      .pb-swipe i { position: absolute; top: -12%; bottom: -12%; left: -15%; width: 130%; transform: translateX(-150%) skewX(-16deg); will-change: transform; animation: pb-slab .9s cubic-bezier(.76,0,.24,1) both; }
+      .pb-swipe i.s1 { background: #f5a93b; animation-delay: 0s; }
+      .pb-swipe i.s2 { background: #1ba39b; animation-delay: .05s; }
+      .pb-swipe i.s3 { background: linear-gradient(115deg, #3b130e 0%, #7a2216 55%, #a3321c 100%); animation-delay: .1s; box-shadow: -18px 0 0 -2px rgba(255,255,255,.08); }
+      @keyframes pb-slab { 0% { transform: translateX(-150%) skewX(-16deg); } 40%, 58% { transform: translateX(0) skewX(-16deg); } 100% { transform: translateX(150%) skewX(-16deg); } }
+      .pb-swipe b { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); text-align: center; animation: pb-slab-text .9s cubic-bezier(.2,.8,.2,1) .1s both; }
+      .pb-swipe b em { display: block; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; color: #f5a93b; }
+      .pb-swipe b strong { display: block; margin-top: .25rem; font-family: "Archivo", system-ui, sans-serif; font-weight: 900; font-style: italic; font-stretch: 75%; text-transform: uppercase; line-height: .9; letter-spacing: -.01em; font-size: clamp(3.2rem, 11vw, 9rem); color: #fbeed6; transform: skewX(-8deg); }
+      .pb-swipe b u { display: block; height: 6px; width: 7rem; margin: 1rem auto 0; border-radius: 99px; text-decoration: none; background: linear-gradient(90deg, #c2461f 0 25%, #f5a93b 25% 50%, #1ba39b 50% 75%, #d4452a 75% 100%); }
+      @keyframes pb-slab-text { 0%, 28% { opacity: 0; transform: translateY(-50%) translateX(-90px); } 44%, 58% { opacity: 1; transform: translateY(-50%) translateX(0); } 78%, 100% { opacity: 0; transform: translateY(-50%) translateX(90px); } }
       .pb-crumb { display: none; align-items: center; height: 44px; padding: 0 1.5rem; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); background: rgba(18,6,4,.6); border-bottom: 1px solid var(--line2); }
       .pb-crumb b { color: var(--fg); }
       .pb-crumb i { font-style: normal; color: var(--accent); margin: 0 .7em; }
@@ -743,7 +753,7 @@ function GlobalStyle() {
       .pb-sidebar nav button:active { transform: scale(.97); }
       /* Let the teal batik on the content wrapper show through the view sections. */
       .pb-view > section, .pb-batik-teal > footer { background-color: transparent; }
-      @keyframes pb-view-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      @keyframes pb-view-in { 0%, 20% { opacity: 0; transform: translateX(48px); } 100% { opacity: 1; transform: none; } }
       /* Layout that must never depend on Tailwind utilities: fixed sidebar >= 1024px, top bar below. */
       .pb-sidebar { display: none; position: fixed; top: 0; left: 0; bottom: 0; width: 16rem; z-index: 40; pointer-events: auto; overflow: hidden; }
       .pb-mobilebar { display: flex; position: sticky; top: 0; z-index: 50; }
@@ -752,14 +762,13 @@ function GlobalStyle() {
         .pb-sidebar { display: block; }
         .pb-mobilebar { display: none; }
         .pb-content { margin-left: 16rem; }
-        .pb-bar { left: 16rem; }
+        .pb-swipe { left: 16rem; }
         .pb-crumb { display: flex; }
         .pb-drawer-root { display: none; }
       }
       .pb-drawer-root { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 60; }
       .pb-sidebar button, .pb-mobilebar button, .pb-drawer button { touch-action: manipulation; cursor: pointer; pointer-events: auto; }
-      .pb-view { animation: pb-view-in .4s cubic-bezier(.2,.8,.2,1) backwards; transition: opacity .16s ease, transform .16s ease; }
-      .pb-view.is-leaving { opacity: 0; transform: translateY(-8px); }
+      .pb-view { animation: pb-view-in .6s cubic-bezier(.2,.8,.2,1) backwards; }
       @keyframes pb-slide-left { from { transform: translateX(-100%); } to { transform: none; } }
       .pb-slide-left { animation: pb-slide-left .28s cubic-bezier(.2,.8,.2,1) both; }
       .pb-navpill { transition: transform .35s cubic-bezier(.3,.9,.3,1); }
@@ -768,7 +777,7 @@ function GlobalStyle() {
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .pb-marquee, .pb-dot, .pb-skeleton, .pb-fade-up, .pb-pop, .pb-fade, .pb-slide-in, .pb-slide-left, .pb-view, .pb-navpill, .pb-cut, .pb-view > section > div > * { animation: none !important; transition: none !important; }
-        .pb-bar { display: none !important; }
+        .pb-swipe { display: none !important; }
       }
     `}</style>
   );
@@ -2562,27 +2571,27 @@ function PracticalBasketballLeagueHubInner() {
   const today = useToday();
   const [active, setActive] = useState(viewFromHash); // highlighted menu item (instant)
   const [shown, setShown] = useState(active); // view actually rendered (swaps while the colour bands cover the screen)
-  const [leaving, setLeaving] = useState(false);
-  const [bar, setBar] = useState(0);
+  const [swipe, setSwipe] = useState(null); // { n, label } while a transition plays
+  const activeRef = useRef(active);
   const swapTimer = useRef(null);
   const navigate = useCallback((id) => {
-    if (!SECTION_IDS.includes(id)) return;
+    if (!SECTION_IDS.includes(id) || id === activeRef.current) return;
+    activeRef.current = id;
     setActive(id);
     try { window.history.replaceState(null, "", `#${id}`); } catch (err) { /* sandboxed frames */ }
     window.clearTimeout(swapTimer.current);
     let calm = false;
     try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (err) { calm = false; }
-    const swap = () => { setShown(id); setLeaving(false); window.scrollTo(0, 0); };
+    const swap = () => { setShown(id); window.scrollTo(0, 0); };
     if (calm) { swap(); return; }
-    setLeaving(true);
-    setBar((n) => n + 1);
-    swapTimer.current = window.setTimeout(swap, 170);
+    setSwipe((x) => ({ n: (x ? x.n : 0) + 1, label: NAV_LINKS.find((l) => l.id === id).label }));
+    swapTimer.current = window.setTimeout(swap, 400);
   }, []);
   useEffect(() => () => window.clearTimeout(swapTimer.current), []);
   useEffect(() => {
     // goTo() links elsewhere on the page (hero cards, footer) reach the same handler through this event.
     const onNav = (e) => navigate(e.detail);
-    const onHash = () => { const v = viewFromHash(); setActive(v); setShown(v); setLeaving(false); };
+    const onHash = () => { const v = viewFromHash(); activeRef.current = v; setActive(v); setShown(v); };
     window.addEventListener(NAV_EVENT, onNav);
     window.addEventListener("hashchange", onHash);
     return () => {
@@ -2616,7 +2625,7 @@ function PracticalBasketballLeagueHubInner() {
         <MobileBar active={active} cfg={cfg} onSelect={navigate} />
         <div className="pb-crumb"><span>{cfg.leagueShortName}</span><i>/</i><b>{NAV_LINKS.find((l) => l.id === active).label}</b></div>
         <Ticker games={cfg.schedule} />
-        <main key={shown} className={`pb-view flex-1${leaving ? " is-leaving" : ""}`} id="main">
+        <main key={shown} className="pb-view flex-1" id="main">
           {shown === "home" && <Hero cfg={cfg} onSelectTeam={setSelectedTeamId} />}
           {shown === "standings" && <Standings cfg={cfg} onSelectTeam={setSelectedTeamId} />}
           {shown === "franchises" && <Franchises cfg={cfg} onSelectTeam={setSelectedTeamId} />}
@@ -2629,7 +2638,12 @@ function PracticalBasketballLeagueHubInner() {
         </main>
         <Footer cfg={cfg} />
       </div>
-      {bar > 0 && <div key={bar} className="pb-bar" aria-hidden="true" />}
+      {swipe && (
+        <div key={swipe.n} className="pb-swipe" aria-hidden="true">
+          <i className="s1" /><i className="s2" /><i className="s3" />
+          <b><em>{LEAGUE_CONFIG.leagueShortName} · {LEAGUE_CONFIG.seasonLabel}</em><strong>{swipe.label}</strong><u /></b>
+        </div>
+      )}
       {selectedTeam && (
         <TeamModal
           team={selectedTeam}
