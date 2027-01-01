@@ -411,7 +411,7 @@ const HARDCODED_DATA = {
   /* ------------------------------------------------------------------ STAFF */
   staff: [
     // robloxUsername = nama tampil (Discord display name), discordTag = username Discord. department = role Discord.
-    { id: "st1", robloxUsername: "arim", discordTag: "amr1238", role: "Founder", department: "Founder", region: "WIB · UTC+7" },
+    { id: "st1", robloxUsername: "amir", discordTag: "amr1238", role: "Founder", department: "Founder", region: "WIB · UTC+7" },
     { id: "st2", robloxUsername: "Second", discordTag: "yayolo", role: "Founder", department: "Founder", region: "WIB · UTC+7" },
     { id: "st3", robloxUsername: "arc", discordTag: "arcnova.", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
     { id: "st4", robloxUsername: "Deo", discordTag: "deollong", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
@@ -2512,7 +2512,7 @@ function Footer({ cfg }) {
           </div>
         </div>
         <div className="mt-10 space-y-1 border-t border-[color:var(--line)] pt-6 text-sm text-[color:var(--mute)]">
-          <p>Founded by <span className="text-[color:var(--soft)]">arim &amp; Second</span></p>
+          <p>Founded by <span className="text-[color:var(--soft)]">amir &amp; Second</span></p>
           <p>League Management: <span className="text-[color:var(--soft)]">icy, Privet &amp; tzu</span></p>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[color:var(--line)] pt-6">
