@@ -17,7 +17,7 @@ import { Menu, X, Trophy, Users, Clock, ChevronDown, ChevronRight, Copy, Check, 
  *            Seed: W1 vs E4, E1 vs W4, W2 vs E3, E2 vs W3.
  * SCHEDULE   Satu objek per game. status: "upcoming" | "live" | "final". Lihat contoh di bawah.
  * STAT LEADERS  Per kategori (PPG, APG, RPG, SPG, BPG, "3P%"), daftar pemain. Urutan otomatis dari `value`.
- * STAFF      Daftar staff. department: Staff | Helpers | Referees | Media & GFX | Streamers.
+ * STAFF      Daftar staff. department = role Discord: Founder | Staff | League Management | Staff Media | Staff Design.
  *
  * Tips: jaga koma dan tanda kutip tetap rapi. Kalau situs kosong/error setelah edit, cek koma yang hilang.
  * ========================================================================== */
@@ -33,7 +33,8 @@ const HARDCODED_DATA = {
         { username: "SenaLonzo", discord: "senalonzo", position: "PG", gp: 1, ppg: 21.0, rpg: 4.0, apg: 13.0, spg: 4.0, bpg: 0.0 },
         { username: "Aldrian26", discord: "aldrian26", position: "SG", gp: 1, ppg: 54.0, rpg: 1.0, apg: 8.0, spg: 3.0, bpg: 0.0 },
         { username: "icym14", discord: ".icesanity", position: "SF", gp: 0 },
-        { username: "sabersus", discord: "sabersus.", position: "PG", gp: 1, ppg: 6.0, rpg: 2.0, apg: 2.0, spg: 1.0, bpg: 0.0 }
+        { username: "sabersus", discord: "sabersus.", position: "PG", gp: 1, ppg: 6.0, rpg: 2.0, apg: 2.0, spg: 1.0, bpg: 0.0 },
+        { username: "AidenN_bxyY", discord: "aidenbxyy", gp: 0 }
       ] },
     { id: "sempakijo",   name: "Team Sempak Ijo",        abbreviation: "SIJ", group: "W", primaryColor: "#15803d", wins: 2, losses: 0, streak: "W2", pointsFor: 249, pointsAgainst: 193, owner: "sempakijo1122", ownerDiscord: "BangoBango Susu Obamba Olajide",
       roster: [
@@ -43,7 +44,8 @@ const HARDCODED_DATA = {
         { username: "redx95", discord: "Kenganteng", position: "SG", gp: 2, ppg: 53.5, rpg: 1.0, apg: 7.0, spg: 2.5, bpg: 0.0 },
         { username: "JohnnyMcguire716", discord: "ronzo", gp: 0 },
         { username: "sempakijo1122", discord: "BangoBango Susu Obamba Olajide", gp: 0 },
-        { username: "UCANTGUARDMEEEEOP", discord: "Han", position: "SF", gp: 2, ppg: 7.0, rpg: 0.5, apg: 1.0, spg: 0.0, bpg: 0.0 }
+        { username: "UCANTGUARDMEEEEOP", discord: "Han", position: "SF", gp: 2, ppg: 7.0, rpg: 0.5, apg: 1.0, spg: 0.0, bpg: 0.0 },
+        { username: "FlushyBq", discord: "Zetour", gp: 0 }
       ] },
     { id: "noel",        name: "Team Noel",              abbreviation: "NOL", group: "W", primaryColor: "#1d4ed8", wins: 1, losses: 1, streak: "L1", pointsFor: 194, pointsAgainst: 187, owner: "NoellAlt", ownerDiscord: "Noel",
       roster: [
@@ -53,13 +55,14 @@ const HARDCODED_DATA = {
         { username: "ZimbabweanDiver", discord: "m1ntcndition", gp: 0 },
         { username: "rjgamingpro1232", discord: "brororo", gp: 0 },
         { username: "Ryodivaio2011", discord: "ryo_yo_yo_yo", position: "PG", gp: 1, ppg: 23.0, rpg: 0.0, apg: 9.0, spg: 1.0, bpg: 0.0 },
-        { username: "BOY_INDOJATENG", position: "SF", gp: 1, ppg: 4.0, rpg: 2.0, apg: 5.0, spg: 0.0, bpg: 0.0 },
+        { username: "BOY_INDOJATENG", discord: "aguslapar_buk", position: "SF", gp: 1, ppg: 4.0, rpg: 2.0, apg: 5.0, spg: 0.0, bpg: 0.0 },
         { username: "AkhtarG4yRusydi", gp: 1, ppg: 5.0, rpg: 3.0, apg: 0.0, spg: 0.0, bpg: 0.0 },
-        { username: "Swinglye1", position: "PG", gp: 1, ppg: 11.0, rpg: 1.0, apg: 5.0, spg: 0.0, bpg: 0.0 }
+        { username: "Swinglye1", position: "PG", gp: 1, ppg: 11.0, rpg: 1.0, apg: 5.0, spg: 0.0, bpg: 0.0 },
+        { username: "AlolsTrancl", discord: "bitchsitdown69", gp: 0 }
       ] },
     { id: "tzy27",       name: "Team tzy_27",            abbreviation: "TZY", group: "W", primaryColor: "#7c3aed", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0, owner: "wetorz9", ownerDiscord: "tzy_27",
       roster: [
-        { username: "weesdamanthemonth", discord: "95052", gp: 0 },
+        { username: "weesdamanthemonth", discord: "95052_", gp: 0 },
         { username: "malykator", discord: "malikaitor.", gp: 0 },
         { username: "YTDB_Gmbul", discord: "marsfullpower", gp: 0 },
         { username: "Davin_Leon15", discord: "deez_vin", gp: 0 },
@@ -88,14 +91,15 @@ const HARDCODED_DATA = {
         { username: "lutfimaulana2204", discord: "lutfimaulana22", position: "PG", gp: 0 },
         { username: "wolfykiller123", position: "PG/SG", gp: 1, ppg: 26.0, rpg: 1.0, apg: 3.0, spg: 0.0, bpg: 0.0 },
         { username: "Robloxiand7j3e5a7m", position: "SG/PF", gp: 1, ppg: 37.0, rpg: 2.0, apg: 4.0, spg: 0.0, bpg: 0.0 },
-        { username: "meruemoes", position: "C", gp: 1, ppg: 7.0, rpg: 9.0, apg: 6.0, spg: 1.0, bpg: 0.0 }
+        { username: "meruemoes", position: "C", gp: 1, ppg: 7.0, rpg: 9.0, apg: 6.0, spg: 1.0, bpg: 0.0 },
+        { username: "zaxgantengabiz123", discord: "zax", gp: 0 }
       ] },
     { id: "erpangaming", name: "Team Erpangamingpro",    abbreviation: "EPG", group: "W", primaryColor: "#be185d", wins: 1, losses: 1, streak: "W1", pointsFor: 125, pointsAgainst: 198, owner: "erpangamingpro", ownerDiscord: "justnatan0853",
       roster: [
         { username: "erpangamingpro", discord: "justnatan0853", position: "C", gp: 1, ppg: 13.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 },
         { username: "S0meR4ndomGuyisHere", discord: "captainchicken89", position: "SG", gp: 1, ppg: 20.0, rpg: 4.0, apg: 8.0, spg: 2.0, bpg: 0.0 },
         { username: "korelteto", discord: "korelteto11", gp: 0 },
-        { username: "Beglan00", position: "SF", gp: 1, ppg: 0.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 },
+        { username: "Beglan00", discord: "fafafaffantat", position: "SF", gp: 1, ppg: 0.0, rpg: 1.0, apg: 1.0, spg: 0.0, bpg: 0.0 },
         { username: "yantomom", discord: "vollbolt", position: "SG", gp: 1, ppg: 3.0, rpg: 0.0, apg: 2.0, spg: 0.0, bpg: 0.0 },
         { username: "12345detroi", discord: "kensss2314", position: "PF", gp: 1, ppg: 14.0, rpg: 1.0, apg: 4.0, spg: 0.0, bpg: 1.0 }
       ] },
@@ -121,7 +125,9 @@ const HARDCODED_DATA = {
         { username: "INDOG_ALI", discord: "zes_77", gp: 0 },
         { username: "chocolatem1lks", discord: "144hz_03", gp: 0 },
         { username: "Ryuunshu", discord: ".faiiii.", gp: 0 },
-        { username: "tearsfellsilentlyy", discord: "uncountedmess", gp: 0 }
+        { username: "tearsfellsilentlyy", discord: "198f", gp: 0 },
+        { username: "indo_aliii", discord: "kizari_.", gp: 0 },
+        { username: "mirchiell", discord: "hw2n", gp: 0 }
       ] },
     { id: "camertom",    name: "Team Camertomthebottom", abbreviation: "CTB", group: "E", primaryColor: "#4d7c0f", wins: 0, losses: 0, streak: "W0", pointsFor: 0, pointsAgainst: 0, owner: "camertomthebottom", ownerDiscord: "monkeeeee141512573422",
       roster: [
@@ -404,16 +410,19 @@ const HARDCODED_DATA = {
 
   /* ------------------------------------------------------------------ STAFF */
   staff: [
-    // displayName, discordTag, bio opsional. Kalau discordTag diisi, tombol copy Discord muncul.
-    { id: "st1", robloxUsername: "Second", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
-    { id: "st2", robloxUsername: "icy", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
-    { id: "st3", robloxUsername: "tzu", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
-    { id: "st4", robloxUsername: "joko", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
-    { id: "st5", robloxUsername: "privet", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
-    { id: "st6", robloxUsername: "darel", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
-    { id: "st7", robloxUsername: "ell", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
-    { id: "st8", robloxUsername: "Arcnova", role: "Helper", department: "Helpers", region: "WIB · UTC+7" },
+    // robloxUsername = nama tampil (Discord display name), discordTag = username Discord. department = role Discord.
+    { id: "st1", robloxUsername: "arim", discordTag: "amr1238", role: "Founder", department: "Founder", region: "WIB · UTC+7" },
+    { id: "st2", robloxUsername: "Second", discordTag: "yayolo", role: "Founder", department: "Founder", region: "WIB · UTC+7" },
+    { id: "st3", robloxUsername: "arc", discordTag: "arcnova.", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
+    { id: "st4", robloxUsername: "Deo", discordTag: "deollong", role: "Staff", department: "Staff", region: "WIB · UTC+7" },
+    { id: "st5", robloxUsername: "icy", discordTag: ".icesanity", role: "League Management", department: "League Management", region: "WIB · UTC+7" },
+    { id: "st6", robloxUsername: "Privet", displayName: "Anak angkat lebron", discordTag: "privet1234", role: "League Management", department: "League Management", region: "WIB · UTC+7" },
+    { id: "st7", robloxUsername: "tzu", discordTag: "tzuis", role: "League Management", department: "League Management", region: "WIB · UTC+7" },
+    { id: "st8", robloxUsername: "GaryScott", discordTag: "garyscott2043", role: "Staff Media", department: "Staff Media", region: "WIB · UTC+7" },
+    { id: "st9", robloxUsername: "Joko", discordTag: "joko2xos", role: "Staff Media", department: "Staff Media", region: "WIB · UTC+7" },
+    { id: "st10", robloxUsername: "Brororo", discordTag: "ikkkkk1", role: "Staff Design", department: "Staff Design", region: "WIB · UTC+7" },
   ],
+
 };
 
 // PBIL logo (PNG, base64). Untuk ganti logo: ganti isi string ini dengan data base64 PNG baru.
@@ -442,11 +451,11 @@ const LEAGUE_CONFIG = {
 
   // Role colours used for staff pills (department -> hex)
   departmentColors: {
+    Founder: "#EF5B4B",
     Staff: "#E5B567",
-    Referees: "#8EC5F5",
-    "Media & GFX": "#E58FA3",
-    Streamers: "#8FD3B0",
-    Helpers: "#8EC5F5",
+    "League Management": "#A78BFA",
+    "Staff Media": "#E58FA3",
+    "Staff Design": "#8FD3B0",
     "Franchise Owners": "#F2994A",
   },
 
@@ -481,7 +490,7 @@ const TEAMS_BY_ID = {};
 HARDCODED_DATA.teams.forEach((t) => (TEAMS_BY_ID[t.id] = { roster: [], secondaryColor: "", motto: "", gm: "", owner: "", recruitment: "Open Tryouts", ...t }));
 const posColor = (pos) => POS_COLORS[String(pos || "").split("/")[0]];
 const POS_COLORS = { PG: "#38bdf8", SG: "#a78bfa", SF: "#34d399", PF: "#fbbf24", C: "#f87171" };
-const DEPT_ICONS = { Staff: Crown, Referees: Flag, "Media & GFX": Palette, Streamers: Mic, Helpers: Users, "Franchise Owners": Briefcase };
+const DEPT_ICONS = { Founder: Crown, Staff: Users, "League Management": Trophy, "Staff Media": Mic, "Staff Design": Palette, "Franchise Owners": Briefcase };
 
 /** YYYY-MM-DD for "today" in the league's time zone. */
 const todayIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -1891,7 +1900,7 @@ function StaffCard({ s, color, onCopy }) {
         <div className="mt-2 flex items-center gap-3">
           <h3 className="pb-display break-words text-4xl">{s.robloxUsername}</h3>
         </div>
-        <p className="mt-1 text-sm text-[color:var(--faint)]">{[s.displayName, s.department].filter(Boolean).join(", ")}</p>
+        <p className="mt-1 text-sm text-[color:var(--faint)]">{[s.displayName, s.department !== s.role && s.department].filter(Boolean).join(", ")}</p>
         {s.bio && <p className="mt-3 max-w-prose text-sm leading-relaxed text-[color:var(--mute)]">{s.bio}</p>}
       </div>
       <div className="flex flex-row items-center gap-2 md:flex-col md:items-end">
@@ -1920,7 +1929,7 @@ function Staff({ cfg, onCopy }) {
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionHeader
           title="Staff"
-          subtitle="League staff, helpers, referees, media, broadcasters and franchise owners. Tap a handle to copy it."
+          subtitle="Founders, staff, league management, media, design and franchise owners. Tap a handle to copy it."
         />
         <div className="mb-8">
           <Segmented
@@ -2503,8 +2512,8 @@ function Footer({ cfg }) {
           </div>
         </div>
         <div className="mt-10 space-y-1 border-t border-[color:var(--line)] pt-6 text-sm text-[color:var(--mute)]">
-          <p>Commissioned by <span className="text-[color:var(--soft)]">Second, icy &amp; tzu</span></p>
-          <p>Helpers: <span className="text-[color:var(--soft)]">joko, privet, darel, ell &amp; Arcnova</span></p>
+          <p>Founded by <span className="text-[color:var(--soft)]">arim &amp; Second</span></p>
+          <p>League Management: <span className="text-[color:var(--soft)]">icy, Privet &amp; tzu</span></p>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[color:var(--line)] pt-6">
           <p className="max-w-2xl text-sm leading-relaxed text-[color:var(--faint)]">
