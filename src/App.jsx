@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
-import { Menu, X, Trophy, Users, Clock, ChevronDown, ChevronRight, Copy, Check, ExternalLink, Crown, Flag, Palette, Mic, Globe, ArrowUp, ArrowDown, ArrowUpDown, MapPin, MessageCircle, Target, Activity, Tv, ArrowUpRight, Briefcase, Lock } from "lucide-react";
+import { Menu, X, Trophy, Users, Clock, ChevronDown, ChevronRight, Copy, Check, ExternalLink, Crown, Flag, Palette, Mic, Globe, ArrowUp, ArrowDown, ArrowUpDown, MapPin, MessageCircle, Target, Activity, Tv, ArrowUpRight, Briefcase, Lock, Wrench, Video, Rocket } from "lucide-react";
 
 /* ============================================================================
  * HARDCODED_DATA  <-- EDIT THIS BLOCK
@@ -17,7 +17,7 @@ import { Menu, X, Trophy, Users, Clock, ChevronDown, ChevronRight, Copy, Check, 
  *            Seed: W1 vs E4, E1 vs W4, W2 vs E3, E2 vs W3.
  * SCHEDULE   Satu objek per game. status: "upcoming" | "live" | "final". Lihat contoh di bawah.
  * STAT LEADERS  Per kategori (PPG, APG, RPG, SPG, BPG, "3P%"), daftar pemain. Urutan otomatis dari `value`.
- * STAFF      Daftar staff. department = role Discord: Founder | Staff | League Management | Staff Media | Staff Design.
+ * STAFF      Daftar staff. department = role Discord: Founder | Staff | League Management | Staff Media | Staff Design | Helper | Content Creator | Server Booster.
  *
  * Tips: jaga koma dan tanda kutip tetap rapi. Kalau situs kosong/error setelah edit, cek koma yang hilang.
  * ========================================================================== */
@@ -421,6 +421,14 @@ const HARDCODED_DATA = {
     { id: "st8", robloxUsername: "GaryScott", discordTag: "garyscott2043", role: "Staff Media", department: "Staff Media", region: "WIB · UTC+7" },
     { id: "st9", robloxUsername: "Joko", discordTag: "joko2xos", role: "Staff Media", department: "Staff Media", region: "WIB · UTC+7" },
     { id: "st10", robloxUsername: "Brororo", discordTag: "ikkkkk1", role: "Staff Design", department: "Staff Design", region: "WIB · UTC+7" },
+    { id: "st11", robloxUsername: "Dar", discordTag: "dadarr2", role: "Helper", department: "Helper", region: "WIB · UTC+7" },
+    { id: "st12", robloxUsername: "ell", discordTag: "xcpv.", role: "Helper", department: "Helper", extraRoles: ["Server Booster"], region: "WIB · UTC+7" },
+    { id: "st13", robloxUsername: "jaki (@pancigosong232)", discordTag: "waievv", role: "Content Creator", department: "Content Creator", region: "WIB · UTC+7" },
+    { id: "st14", robloxUsername: "jualan jasa joki overall 99", discordTag: "tuperwares_", role: "Content Creator", department: "Content Creator", region: "WIB · UTC+7" },
+    { id: "st15", robloxUsername: "tiktoker kata abah", discordTag: "vnsamy", role: "Content Creator", department: "Content Creator", region: "WIB · UTC+7" },
+    { id: "st16", robloxUsername: "Vinn(Temen Les Curry)", discordTag: "vinngyat", role: "Content Creator", department: "Content Creator", region: "WIB · UTC+7" },
+    { id: "st17", robloxUsername: "Leno", discordTag: "creepylemonad3", role: "Server Booster", department: "Server Booster", region: "WIB · UTC+7" },
+    { id: "st18", robloxUsername: "Oniv/Melvin", discordTag: "onivl.", role: "Server Booster", department: "Server Booster", region: "WIB · UTC+7" },
   ],
 
 };
@@ -456,6 +464,9 @@ const LEAGUE_CONFIG = {
     "League Management": "#A78BFA",
     "Staff Media": "#E58FA3",
     "Staff Design": "#8FD3B0",
+    Helper: "#1ABCE0",
+    "Content Creator": "#4ADE50",
+    "Server Booster": "#F47FFF",
     "Franchise Owners": "#F2994A",
   },
 
@@ -490,7 +501,7 @@ const TEAMS_BY_ID = {};
 HARDCODED_DATA.teams.forEach((t) => (TEAMS_BY_ID[t.id] = { roster: [], secondaryColor: "", motto: "", gm: "", owner: "", recruitment: "Open Tryouts", ...t }));
 const posColor = (pos) => POS_COLORS[String(pos || "").split("/")[0]];
 const POS_COLORS = { PG: "#38bdf8", SG: "#a78bfa", SF: "#34d399", PF: "#fbbf24", C: "#f87171" };
-const DEPT_ICONS = { Founder: Crown, Staff: Users, "League Management": Trophy, "Staff Media": Mic, "Staff Design": Palette, "Franchise Owners": Briefcase };
+const DEPT_ICONS = { Founder: Crown, Staff: Users, "League Management": Trophy, "Staff Media": Mic, "Staff Design": Palette, Helper: Wrench, "Content Creator": Video, "Server Booster": Rocket, "Franchise Owners": Briefcase };
 
 /** YYYY-MM-DD for "today" in the league's time zone. */
 const todayIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -1895,7 +1906,7 @@ function StaffCard({ s, color, onCopy }) {
       <span aria-hidden="true" className="absolute bottom-5 left-0 top-5 w-1" style={{ background: color }} />
       <div className="min-w-0">
         <p className="flex items-center gap-1.5 text-sm font-semibold" style={{ color }}>
-          <Icon size={14} aria-hidden="true" /> {s.role}
+          <Icon size={14} aria-hidden="true" /> {[s.role, ...(s.extraRoles || [])].join(" · ")}
         </p>
         <div className="mt-2 flex items-center gap-3">
           <h3 className="pb-display break-words text-4xl">{s.robloxUsername}</h3>
@@ -1919,17 +1930,20 @@ function StaffCard({ s, color, onCopy }) {
   );
 }
 
+/** True if the person holds this role, either as main department or in extraRoles. */
+const inDept = (s, d) => s.department === d || (s.extraRoles || []).includes(d);
+
 function Staff({ cfg, onCopy }) {
   const [dept, setDept] = useState("all");
-  const depts = Object.keys(cfg.departmentColors).filter((d) => cfg.staff.some((s) => s.department === d));
-  const list = cfg.staff.filter((s) => dept === "all" || s.department === dept);
+  const depts = Object.keys(cfg.departmentColors).filter((d) => cfg.staff.some((s) => inDept(s, d)));
+  const list = cfg.staff.filter((s) => dept === "all" || inDept(s, dept));
 
   return (
     <section id="staff" className="pb-ink relative overflow-hidden">
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionHeader
           title="Staff"
-          subtitle="Founders, staff, league management, media, design and franchise owners. Tap a handle to copy it."
+          subtitle="Founders, staff, league management, media, design, helpers, content creators, server boosters and franchise owners. Tap a handle to copy it."
         />
         <div className="mb-8">
           <Segmented
@@ -1938,7 +1952,7 @@ function Staff({ cfg, onCopy }) {
             onChange={setDept}
             options={[
               { value: "all", label: "Everyone", count: cfg.staff.length },
-              ...depts.map((d) => ({ value: d, label: d, count: cfg.staff.filter((s) => s.department === d).length })),
+              ...depts.map((d) => ({ value: d, label: d, count: cfg.staff.filter((s) => inDept(s, d)).length })),
             ]}
           />
         </div>
